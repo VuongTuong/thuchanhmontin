@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyễn Thái Minh Bảo</title>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="baodabanh.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--a:#4fc58f;--t:#9be3a5;--bg:url('baodabanh.jpg');--bg2:linear-gradient(180deg,#eefaf2,#d4f1de 55%,#bfe8d0);
+  --glow:0 0 30px rgba(79,197,143,.7);--ring:#4fc58f,#fff,#9be3a5,#fff,#4fc58f;--h1:#7fe3b0,#7ff0e0,#b6f08a,#7fe3b0;--to:#9be3a5,#7ff0e0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;min-height:100vh;color:#fff;font-family:'Be Vietnam Pro',Arial,sans-serif;font-size:1.05rem}
+body::before{content:"";position:fixed;inset:0;z-index:-1;
+  background:linear-gradient(rgba(20,25,50,.5),rgba(20,25,50,.72)),var(--bg) center/cover,var(--bg2)}
+main,footer{position:relative;z-index:1}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px 5vw;
+  background:rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+header a{color:#fff;font-weight:600;text-decoration:none;transition:color .3s}
+header nav a{margin-left:22px}
+header nav a:hover{color:var(--t)}
+main{max-width:1180px;margin:0 auto;padding:20px 5vw 60px}
+.khu{margin-top:70px}
+h2{margin:0 0 26px;padding-left:14px;font-size:1.7rem;border-left:5px solid var(--a);text-shadow:0 2px 8px rgba(0,0,0,.4)}
+p{line-height:1.85;margin:0 0 14px}
+.btn{display:inline-block;padding:12px 26px;color:#fff;text-decoration:none;font-weight:600;border-radius:999px;
+  background:linear-gradient(90deg,#4fc58f,#38b2a0);box-shadow:0 6px 14px rgba(0,0,0,.25);transition:transform .3s}
+.btn:hover{transform:translateY(-4px) scale(1.05)}
+header .btn{padding:8px 18px;box-shadow:none}
+header .btn:hover{transform:scale(1.05)}
+.glass{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:24px;
+  box-shadow:0 10px 35px rgba(0,0,0,.25);padding:30px;transition:transform .3s,background-color .3s}
+.glass:hover{transform:translateY(-6px);background:rgba(255,255,255,.22)}
+.cot,.cot2{display:grid;gap:24px}
+.cot{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.cot2{grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
+img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--p,center 20%);
+  transform:scale(var(--z,1));transform-origin:var(--o,center);transition:transform .5s}
+.kn{padding:16px;text-align:center}
+.kn p{margin:12px 0 4px;font-size:.95rem;opacity:.9}
+.anh{overflow:hidden;border-radius:18px;border:4px solid rgba(255,255,255,.6);box-shadow:0 6px 18px rgba(0,0,0,.3);aspect-ratio:4/5}
+.anh:hover img{transform:scale(calc(var(--z,1) + .08))}
+.hero{display:grid;grid-template-columns:320px 1fr;gap:56px;align-items:center;padding:60px 0 10px}
+.ring{position:relative;width:300px;height:300px;margin:auto;border-radius:50%;box-shadow:var(--glow)}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;will-change:transform;background:conic-gradient(var(--ring));animation:quay 4s linear infinite}
+.avatar{position:absolute;inset:9px;border-radius:50%;overflow:hidden;background:#fff}
+.la{position:absolute;top:-6px;right:6px;z-index:2;font-size:3.6rem;transform:rotate(20deg);animation:nhun 2.4s ease-in-out infinite}
+.hero h1,.uocmo .to{-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{margin:0;font-size:clamp(2rem,5vw,3.125rem);line-height:1.1;font-weight:800;letter-spacing:-1px;
+  background-image:linear-gradient(90deg,var(--h1));background-size:300%;animation:flow 6s linear infinite}
+.biet,.go{margin:10px 0 0;font-size:1.25rem}
+.biet{opacity:.9}
+.go{margin-top:14px;min-height:1.8em;font-weight:600}
+#go{padding-right:4px;border-right:2px solid var(--a)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px;margin-top:30px}
+.stat{padding:18px 10px;text-align:center;border-radius:20px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);
+  box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.stat b{display:block;font-size:1.9rem;color:var(--t)}
+.the{position:relative;overflow:hidden;max-width:540px;margin:0 auto;padding:26px;border-radius:26px;color:#2a1c00;
+  background:linear-gradient(135deg,#fff3b0,#ffd75e 45%,#ff9f1c);transform:rotate(-2deg);transition:transform .4s;
+  box-shadow:0 0 50px -8px #ffd75e,0 20px 40px rgba(0,0,0,.4)}
+.the:hover{transform:rotate(0) scale(1.04)}
+.the::after{content:"";position:absolute;top:0;left:0;width:35%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);
+  transform:translateX(-200%) skewX(-20deg);animation:quet 3.5s ease-in-out infinite}
+.the .dau{display:flex;justify-content:space-between;font-weight:800;letter-spacing:1px;font-size:.95rem;
+  padding-bottom:10px;margin-bottom:16px;border-bottom:2px dashed rgba(42,28,0,.4)}
+.the .than{display:flex;gap:18px;align-items:center}
+.the .nho{flex:none;width:108px;height:108px;border-radius:50%;overflow:hidden;border:4px solid #2a1c00}
+.the h3{margin:0 0 6px;font-size:1.3rem;line-height:1.2}
+.the p{margin:2px 0;line-height:1.5;font-size:.95rem}
+.the .sao{margin-top:14px;text-align:center;font-size:1.5rem;letter-spacing:4px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:14px 24px}
+dt{opacity:.75}
+dd{margin:0;font-weight:600}
+.tl{margin-left:12px;padding-left:34px;border-left:3px solid var(--a)}
+.tl div{position:relative;margin-bottom:30px}
+.tl div:last-child{margin-bottom:0}
+.tl div::before{content:"";position:absolute;left:-45px;top:5px;width:18px;height:18px;border-radius:50%;background:var(--a);box-shadow:0 0 0 6px rgba(255,255,255,.2)}
+.tl b{display:block;font-size:1.15rem;color:var(--t)}
+.tl span{opacity:.9;line-height:1.7}
+.sothich,.fact,.uocmo{text-align:center}
+.sothich .ic{font-size:3rem;display:block;margin-bottom:8px}
+.sothich h3{margin:0 0 8px;color:var(--t)}
+.fact{font-weight:600}
+.fact i{font-style:normal;font-size:2.2rem;display:block;margin-bottom:6px}
+.uocmo{padding:50px 30px}
+.uocmo .to{font-size:clamp(1.4rem,3.4vw,2.2rem);font-weight:800;line-height:1.4;background-image:linear-gradient(90deg,var(--to))}
+.lienhe{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+footer{padding:20px 5vw 60px;text-align:center}
+footer .btn{margin:6px}
+footer p{margin-top:22px;font-style:italic;font-size:.9rem;opacity:.85}
+.roi{position:fixed;top:-40px;z-index:0;pointer-events:none;will-change:transform;animation:roi linear infinite}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease-out,transform .7s ease-out}
+.js .rv.in{opacity:1;transform:none}
+@keyframes quay{to{transform:rotate(360deg)}}
+@keyframes flow{to{background-position:300% 0}}
+@keyframes quet{to{transform:translateX(400%) skewX(-20deg)}}
+@keyframes roi{50%{transform:translate(40px,50vh) rotate(180deg)}to{transform:translate(-20px,108vh) rotate(360deg)}}
+@keyframes nhun{50%{transform:rotate(8deg) translateY(-8px)}}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;gap:30px;text-align:center;padding-top:30px}
+  .ring{width:240px;height:240px}
+  .cot2{grid-template-columns:1fr}
+  .the .than{flex-direction:column;text-align:center}
+  header nav{display:none}
+}
+.hid *,.hid *::before,.hid *::after{animation-play-state:paused!important}
+h1.off{animation-play-state:paused}
+</style>
+</head>
+<body data-roi="🍃 🌿 🍀" data-size="10 8">
+<header>
+  <a class="btn" href="index.html">← Về trang chủ</a>
+  <nav><a href="#gioithieu">Giới thiệu</a><a href="#hanhtrinh">Hành trình</a><a href="#sothich">Sở thích</a><a href="#lienhe">Liên hệ</a></nav>
+</header>
+<main>
+  <section class="hero rv">
+    <div class="ring">
+      <span class="la" aria-hidden="true">🍃</span>
+      <div class="avatar"><img src="baodeptrai.jpg" alt="Nguyễn Thái Minh Bảo" fetchpriority="high" decoding="async" style="--p:top;--o:70% 80%"></div>
+    </div>
+    <div>
+      <h1>Nguyễn Thái Minh Bảo</h1>
+      <p class="biet">Biệt danh: <b>Anh Ba</b></p>
+      <p class="go"><span id="go" data-text="Anh 3 yêu bờ Tường ♥️"></span></p>
+      <div class="stats"><div class="stat"><b>Lớp 12C6</b></div></div>
+    </div>
+  </section>
+  <section class="khu rv">
+    <h2>💳 Thẻ thành viên</h2>
+    <div class="the">
+      <div class="dau"><span>...</span><span>12C6</span></div>
+      <div class="than">
+        <div class="nho"><img src="baodeptrai.jpg" alt="Minh Bảo" decoding="async" style="--p:top;--o:58% 100%"></div>
+        <div>
+          <h3>NGUYỄN THÁI MINH BẢO</h3>
+          <p>Thành viên: Tường · Nguyên · Bảo</p>
+          <p>Trường: THPT Sơn Mỹ</p>
+        </div>
+      </div>
+      <div class="sao">★★★★★</div>
+    </div>
+  </section>
+  <section class="khu rv" id="gioithieu">
+    <h2>👋 Giới thiệu bản thân</h2>
+    <div class="glass"><p style="margin:0">Xin chào, mình là <b>Minh Bảo</b>, học sinh lớp 12C6 trường THPT Sơn Mỹ.</p></div>
+  </section>
+  <section class="khu rv">
+    <div class="cot2">
+      <div>
+        <h2>📋 Thông tin cá nhân</h2>
+        <div class="glass"><dl>
+          <dt>Họ và tên</dt><dd>Nguyễn Thái Minh Bảo</dd>
+          <dt>Biệt danh</dt><dd>Anh Ba</dd>
+          <dt>Giới tính</dt><dd>Nam</dd>
+          <dt>Ngày sinh</dt><dd>01/03/2009</dd>
+          <dt>Lớp</dt><dd>12C6</dd>
+          <dt>Trường</dt><dd>THPT Sơn Mỹ</dd>
+          <dt>Môn yêu thích</dt><dd>Địa lý</dd>
+          <dt>Màu yêu thích</dt><dd>Xanh lá</dd>
+          <dt>Món yêu thích</dt><dd>ăn cơm mẹ nấu</dd>
+        </dl></div>
+      </div>
+      <div class="glass kn">
+        <div class="anh"><img src="baoyenxe.jpg" alt="Nguyễn Thái Minh Bảo" loading="lazy" decoding="async" style="--z:1.38;--o:60% 10%"></div>
+        <p>📸 Khoảnh khắc đáng nhớ</p>
+      </div>
+    </div>
+  </section>
+  <section class="khu rv" id="hanhtrinh">
+    <h2>🛤️ Hành trình</h2>
+    <div class="glass"><div class="tl">
+      <div><b>Lớp 10 · Bước vào THPT Sơn Mỹ</b><span>Những ngày đầu bỡ ngỡ nhưng đầy háo hức, làm quen với thầy cô và bạn bè mới.</span></div>
+      <div><b>Lớp 11 · Gắn bó với tập thể</b><span>Có thêm nhiều kỷ niệm, nhiều tiếng cười và nhiều bài học quý giá.</span></div>
+      <div><b>Lớp 12 · Lớp 12C6</b><span>Năm cuối cấp, năm của những nỗ lực lớn và cũng là năm đáng nhớ nhất.</span></div>
+      <div><b>🍃 Bài thực hành Tin học 12</b><span>Cùng nhóm thiết kế trang web giới thiệu về nhóm bằng HTML.</span></div>
+    </div></div>
+  </section>
+  <section class="khu rv" id="sothich">
+    <h2>❤️ Sở thích</h2>
+    <div class="cot">
+      <div class="glass sothich"><span class="ic">🎮</span><h3>Chơi game</h3></div>
+      <div class="glass sothich"><span class="ic">🎵</span><h3>Nghe nhạc</h3></div>
+      <div class="glass sothich"><span class="ic">📸</span><h3>Chụp ảnh</h3></div>
+      <div class="glass sothich"><span class="ic">💪</span><h3>Thể thao</h3></div>
+    </div>
+  </section>
+  <section class="khu rv">
+    <h2>🌟 Suy nghĩ của mình</h2>
+    <div class="cot">
+      <div class="glass fact"><i>⭐</i>Có trách nhiệm với công việc</div>
+      <div class="glass fact"><i>🎯</i>Làm gì cũng muốn làm đến nơi đến chốn</div>
+      <div class="glass fact"><i>🌙</i>Hay buồn ngủ vào buổi tối</div>
+    </div>
+  </section>
+  <section class="khu rv">
+    <h2>🚀 Ước mơ</h2>
+    <div class="glass uocmo"><div class="to">Trở thành sĩ quan quân đội nhân dân Việt Nam.</div></div>
+  </section>
+  <section class="khu rv" id="lienhe">
+    <h2>📬 Liên hệ mình qua</h2>
+    <div class="glass">
+      <p style="text-align:center">Kết bạn với Cậu ba nha</p>
+      <div class="lienhe"><a class="btn" href="https://www.facebook.com/share/1Kv6SjDS7k/?mibextid=wwXIfr" target="_blank" rel="noopener">📘 Facebook</a></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <a class="btn" href="index.html">🏠 Trang chủ</a>
+  <a class="btn" href="thanhvien1.html">Vương Tường</a>
+  <a class="btn" href="thanhvien2.html">Trang Nguyên</a>
+  <p>© Bài thực hành Tin học 12 - Nhóm của Tường, Nguyên, Bảo</p>
+<script>
+const viet=(el,text,ms,hold)=>{const c=Array.from(text);let i=0,d=1,acc=0,last=performance.now();
+  const f=now=>{acc+=Math.min(now-last,250);last=now;
+    if(acc>=ms){acc%=ms;const t=c.slice(0,i+=d).join("");if(el.textContent!==t)el.textContent=t;if(i===c.length+hold||i===0)d=-d}
+    requestAnimationFrame(f)};
+  requestAnimationFrame(f)};
+(()=>{
+  const h=document.documentElement,cl=h.classList; 
+  document.addEventListener("visibilitychange",()=>{cl.toggle("hid",document.hidden)});
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("off",!e.isIntersecting)));
+  document.querySelectorAll("h1").forEach(e=>io.observe(e));
+})();
+</script>
+</footer>
+<script>
+const go = document.getElementById("go");
+const { roi, size } = document.body.dataset;
+viet(go, go.dataset.text, 90, 12);
+const io = new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: 0.08 });
+document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+const icons = roi.split(" "), [min, range] = size.split(" ").map(Number), frag = document.createDocumentFragment();
+for (let n = 0; n < 8; n++) {
+  const s = document.createElement("span");
+  s.className = "roi";
+  s.setAttribute("aria-hidden", "true");
+  s.textContent = icons[n % icons.length];
+  s.style.cssText = `left:${Math.random() * 100}%;font-size:${Math.random() * range + min}px;` +
+    `animation-duration:${Math.random() * 8 + 9}s;animation-delay:-${Math.random() * 15}s`;
+  frag.append(s);
+}
+document.body.append(frag);
+</script>
+</body>
+</html>
