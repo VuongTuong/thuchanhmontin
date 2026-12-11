@@ -3,260 +3,802 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffe4f1">
 <title>Phạm Thị Trang Nguyên</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎀</text></svg>">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="nguyen.jpg" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--h1:#ff7eb6;--h2:#c8a2ff;--chu:#7a2e57;--vien:#ff4fa3;--grad:linear-gradient(90deg,var(--h1),var(--h2))}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:80px}
-  html::before{content:"";position:fixed;inset:0;z-index:-1;
-    background:radial-gradient(rgba(255,255,255,.7) 2px,transparent 2.5px) 0 0/30px 30px,
-               linear-gradient(180deg,#ffe8f3,#ffd0e6 55%,#f6c1f0)}
-  body{margin:0;min-height:100vh;color:var(--chu);font-family:'Quicksand',Arial,sans-serif;font-weight:500;font-size:1.08rem;animation:hien 1.8s ease-out}
-  main,footer{position:relative;z-index:1}
-  h1,h2,h3,.stat b{font-family:'Baloo 2','Quicksand',sans-serif}
-  header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 5vw;
-    background:rgba(255,255,255,.65);backdrop-filter:blur(12px);border-bottom:2px dashed var(--h1)}
-  header a{color:var(--chu);font-weight:700;text-decoration:none;transition:color .3s,transform .3s}
-  header .back{padding:8px 18px;border-radius:999px;color:#fff;background:var(--grad)}
-  header a:hover{color:var(--h1)} header .back:hover{color:#fff;transform:scale(1.06)}
-  header nav a{margin-left:22px}
-  main{max-width:1180px;margin:0 auto;padding:20px 5vw 60px}
-  .khu{margin-top:64px}
-  h2{display:inline-block;margin:0 0 26px;padding:6px 26px;font-size:1.6rem;color:#fff;border-radius:999px;
-    background:var(--grad);box-shadow:0 6px 16px rgba(255,126,182,.4)}
-  p{line-height:1.85;margin:0 0 14px}
-  #gioithieu p{font-size:1.475rem}
-  .glass{background:rgba(255,255,255,.72);border:2.5px dashed var(--vien);border-radius:30px;
-    box-shadow:0 10px 30px rgba(255,126,182,.3);padding:30px;transition:transform .3s,background-color .3s}
-  .glass:hover{transform:translateY(-6px) rotate(-.6deg);background:#fff}
-  .cot,.cot2{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-  .cot2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
-  .hero{display:grid;grid-template-columns:320px 1fr;gap:56px;align-items:center;padding:60px 0 10px}
-  .ring{position:relative;width:300px;height:300px;margin:auto;filter:drop-shadow(0 0 26px rgba(255,126,182,.8))}
-  .ring::before{content:"";position:absolute;inset:0;border-radius:50%;will-change:transform;background:conic-gradient(var(--h1),#fff,var(--h2),#fff,var(--h1));animation:quay 5s linear infinite}
-  .avatar{position:absolute;inset:10px;border-radius:50%;overflow:hidden;background:#fff}
-  .no{position:absolute;top:-8px;left:2px;z-index:2;font-size:4rem;transform:rotate(-20deg);animation:nhun 2s ease-in-out infinite}
-  .sao{position:absolute;right:-4px;bottom:20px;z-index:2;font-size:2.4rem;animation:nhap 1.6s ease-in-out infinite}
-  img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--p,center 20%);
-    transform:scale(var(--z,1));transform-origin:var(--o,center)}
-  .hero h1{margin:0;font-size:50px;line-height:1.15;font-weight:800;
-    background:linear-gradient(90deg,var(--h1),var(--h2),var(--h1)) 0 0/300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
-  .hero .biet{margin:8px 0 0;font-size:1.3rem}
-  .hero .go{margin:10px 0 0;font-size:1.25rem;min-height:1.8em;font-weight:700}
-  #go{padding-right:4px;border-right:2.5px solid var(--h1)}
-  .vaitro{display:inline-block;margin-top:8px;padding:9px 22px;border-radius:999px;font-weight:700;color:#fff;background:var(--grad)}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;margin-top:28px}
-  .stat{padding:16px 10px;text-align:center;border-radius:24px;background:#fff;border:2.5px solid var(--vien);box-shadow:0 6px 14px rgba(255,126,182,.25)}
-  .stat b{display:block;font-size:1.8rem;color:var(--h1)}
-  .the{position:relative;overflow:hidden;max-width:520px;margin:0 auto;padding:26px;border-radius:26px;color:#2a1c00;
-    background:linear-gradient(135deg,#fff3b0,#ffd54f 45%,#ffb300);transform:rotate(-2deg);transition:transform .4s;
-    box-shadow:0 0 50px -8px #ffd54f,0 20px 40px rgba(0,0,0,.4)}
-  .the:hover{transform:rotate(0) scale(1.04)}
-  .the::after{content:"";position:absolute;top:0;left:-60%;width:35%;height:100%;transform:skewX(-20deg);will-change:transform;
-    background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);animation:quet 3.5s ease-in-out infinite}
-  .the .dau{display:flex;justify-content:space-between;font-weight:800;letter-spacing:1px;font-size:.9rem;border-bottom:2px dashed rgba(42,28,0,.4);padding-bottom:10px;margin-bottom:16px}
-  .the .than{display:flex;gap:18px;align-items:center}
-  .the .nho{flex:none;width:104px;height:104px;border-radius:50%;overflow:hidden;border:4px solid #2a1c00}
-  .the h3{margin:0 0 6px;font-size:1.3rem;line-height:1.2}
-  .the p{margin:2px 0;line-height:1.5;font-size:.95rem}
-  .the .sao{margin-top:14px;text-align:center;font-size:1.5rem;letter-spacing:4px}
-  .tt{container-type:inline-size}
-  dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:14px 24px;font-size:clamp(.8rem,4.8cqw,1.425rem)}
-  dt{opacity:.75}
-  dd{margin:0;font-weight:700;white-space:nowrap}
-  .kn{display:flex;flex-direction:column;padding:16px;text-align:center}
-  .kn img{flex:1 1 auto;min-height:0;height:auto;max-height:480px;border-radius:14px}
-  .kn p{margin:12px 0 4px;font-size:.95rem;opacity:.9}
-  .sothich{text-align:center}
-  .sothich .ic{font-size:3.2rem;display:block;margin-bottom:6px}
-  .sothich:hover .ic{animation:nhun .6s ease-in-out infinite}
-  .sothich h3{margin:0;font-size:1.3rem;color:var(--h1)}
-  .tl{margin-left:14px;padding-left:36px;border-left:3px dotted var(--h1)}
-  .tl div{position:relative;margin-bottom:28px}
-  .tl div::before{content:"💗";position:absolute;left:-54px;top:-2px;font-size:1.4rem;background:#fff;border-radius:50%;line-height:1}
-  .tl b{display:block;font-size:1.575rem;color:var(--h1)}
-  .tl span{font-size:1.375rem;line-height:1.7}
-  .fact{text-align:center;font-weight:700}
-  .fact i{font-style:normal;font-size:2.4rem;display:block;margin-bottom:6px}
-  .uocmo{text-align:center;padding:50px 30px;background:linear-gradient(135deg,#fff,#ffe0f0)}
-  .uocmo .to{font-family:'Baloo 2',sans-serif;font-size:clamp(1.925rem,calc(4.2vw + 2px),2.925rem);font-weight:800;line-height:1.4;color:var(--h1)}
-  .album{display:flex;flex-wrap:wrap;gap:34px;justify-content:center}
-  .pola{width:260px;padding:12px 12px 18px;background:#fff;border-radius:10px;box-shadow:0 10px 24px rgba(255,126,182,.4);transition:transform .3s;transform:rotate(-3deg);position:relative}
-  .pola:nth-child(even){transform:rotate(3deg)}
-  .pola:hover{transform:rotate(0) scale(1.06)}
-  .pola::before{content:"🎀";position:absolute;top:-22px;left:50%;font-size:2rem;transform:translateX(-50%)}
-  .pola div{aspect-ratio:3/4;overflow:hidden;border-radius:6px}
-  .pola p{margin:12px 0 0;text-align:center;font-weight:700;color:var(--h1)}
-  .lienhe{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-  .lienhe a,footer a{display:inline-block;padding:12px 26px;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;
-    background:var(--grad);box-shadow:0 6px 14px rgba(255,126,182,.4);transition:transform .3s}
-  .lienhe a:hover,footer a:hover{transform:translateY(-4px) scale(1.05)}
-  footer{padding:20px 5vw 60px;text-align:center}
-  footer a{margin:6px}
-  footer p{margin-top:22px;font-size:.95rem}
-  .roi{position:fixed;top:-40px;z-index:0;pointer-events:none;will-change:transform;animation:roi linear infinite}
-  @keyframes hien{from{opacity:0}}
-  @keyframes truot{from{opacity:0;transform:translateY(30px)}}
-  @keyframes quay{to{transform:rotate(360deg)}}
-  @keyframes nhun{50%{transform:rotate(-8deg) translateY(-8px)}}
-  @keyframes nhap{50%{transform:scale(1.3) rotate(15deg);opacity:.6}}
-  @keyframes flow{to{background-position:300% 0}}
-  @keyframes quet{to{transform:translateX(543%) skewX(-20deg)}}
-  @keyframes roi{50%{transform:translate(40px,50vh) rotate(180deg)} to{transform:translate(-20px,108vh) rotate(360deg)}}
-  main>*{animation:truot .9s ease-out .7s backwards}
-  main>:nth-child(1){animation-delay:.1s}
-  main>:nth-child(2){animation-delay:.3s}
-  main>:nth-child(3){animation-delay:.5s}
-  @media(max-width:860px){
-    .hero{grid-template-columns:1fr;gap:30px;text-align:center;padding-top:30px}
-    .ring{width:240px;height:240px} header nav{display:none} .cot2{grid-template-columns:1fr}
-  }
-.hid *,.hid *::before,.hid *::after{animation-play-state:paused!important}
-h1.off{animation-play-state:paused}
+:root{
+  --hong:#ff7eb6; --tim:#c8a2ff; --dao:#ffb3c1; --cam:#ffc9a3; --ment:#a8e6cf;
+  --vang:#ffd54f; --xanh:#9bd8f2;
+  --ink:#5b2a46; --dim:rgba(91,42,70,.62);
+  --giay:#fffdf9; --card:rgba(255,255,255,.75);
+  --grad:linear-gradient(100deg,#ff6fa5 0%,#b07aff 52%,#ff9d6f 100%);
+  --ky:0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-gutter:stable;scroll-padding-top:110px;overflow-x:hidden}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'Quicksand',Arial,sans-serif;overflow-x:hidden;background:#fff6fa}
+img{max-width:100%;display:block}
+h1,h2,h3,.ten,.loiUoc{font-family:'Baloo 2','Quicksand',sans-serif}
+::selection{background:rgba(255,126,182,.30)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#ffeef6}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--hong),var(--tim));border-radius:99px;border:2px solid #ffeef6}
+
+body::before{content:"";position:fixed;inset:0;z-index:-4;background:linear-gradient(180deg,#fff7fb 0%,#ffeaf4 26%,#f3e9ff 55%,#ffeff0 78%,#fff8ee 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:
+  radial-gradient(rgba(255,126,182,.085) 2.3px,transparent 2.8px),
+  radial-gradient(rgba(200,162,255,.09) 2.3px,transparent 2.8px);
+  background-size:30px 30px,44px 44px;background-position:0 0,17px 23px;
+  -webkit-mask-image:radial-gradient(120% 90% at 50% 0%,#000 40%,rgba(0,0,0,.35) 100%);
+          mask-image:radial-gradient(120% 90% at 50% 0%,#000 40%,rgba(0,0,0,.35) 100%)}
+
+.troi{position:fixed;inset:-14vh 0;z-index:-2;pointer-events:none;overflow:hidden}
+.tangMay{position:absolute;inset:0;will-change:transform}
+.mayXa{transform:translate3d(0,calc(var(--ky)*-.05px),0)}
+.mayGan{transform:translate3d(0,calc(var(--ky)*-.11px),0)}
+.may{position:absolute;background:rgba(255,255,255,.85);border-radius:99px;filter:blur(.4px)}
+.may::before,.may::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.may::before{width:62%;height:150%;left:12%;top:-72%}
+.may::after{width:46%;height:118%;right:10%;top:-52%}
+@keyframes troiMay{from{transform:translateX(-24vw)}to{transform:translateX(124vw)}}
+.canhRoi{position:absolute;top:-7vh;animation:hoaRoi var(--t,11s) linear infinite;animation-delay:var(--d,0s);will-change:transform}
+.canhRoi i{display:block;width:var(--s,16px);height:var(--s,16px);border-radius:100% 6% 100% 6%;background:var(--c,#ffb3c1);opacity:.75;
+  animation:hoaXoay 2.6s ease-in-out infinite alternate}
+@keyframes hoaRoi{
+  0%{transform:translate3d(0,-6vh,0) rotate(0deg)}
+  25%{transform:translate3d(6vw,28vh,0) rotate(80deg)}
+  50%{transform:translate3d(-3vw,52vh,0) rotate(160deg)}
+  75%{transform:translate3d(5vw,78vh,0) rotate(245deg)}
+  100%{transform:translate3d(-2vw,114vh,0) rotate(330deg)}}
+@keyframes hoaXoay{from{transform:scale(.82) rotate(-12deg)}to{transform:scale(1.06) rotate(16deg)}}
+.bong{position:absolute;bottom:-12vh;border-radius:50%;border:1.6px solid rgba(255,255,255,.95);
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.85),rgba(255,158,203,.28) 55%,rgba(200,162,255,.30));
+  box-shadow:inset 0 0 12px rgba(255,255,255,.75);
+  animation:bongNoi var(--t,13s) linear infinite;animation-delay:var(--d,0s);will-change:transform}
+@keyframes bongNoi{
+  0%{transform:translate3d(0,0,0);opacity:0}
+  8%{opacity:.8}
+  46%{transform:translate3d(3.4vw,-58vh,0) }
+  78%{opacity:.55}
+  100%{transform:translate3d(-2vw,-118vh,0);opacity:0}}
+.emo{position:fixed;top:-9vh;pointer-events:none;font-style:normal;opacity:.92;filter:drop-shadow(0 4px 10px rgba(255,126,182,.45));animation:emoRoi linear infinite}
+@keyframes emoRoi{to{transform:translateY(122vh) rotate(200deg);opacity:.08}}
+
+html.hid *,html.hid *::before,html.hid *::after{animation-play-state:paused!important}
+.off *,.off *::before,.off *::after{animation-play-state:paused!important}
+
+html.js .rv{opacity:0;transform:translate3d(0,36px,0) scale(.96);
+  transition:opacity .8s ease,transform 1s cubic-bezier(.2,.94,.34,1.28);
+  transition-delay:calc(var(--i,0)*85ms)}
+html.js .rv.hien{opacity:1;transform:none}
+
+header{position:fixed;top:12px;left:0;right:0;z-index:60;display:flex;justify-content:center;padding:0 14px;pointer-events:none}
+.hopNav{pointer-events:auto;display:flex;align-items:center;gap:16px;max-width:96vw;
+  background:rgba(255,255,255,.80);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1.6px dashed rgba(255,126,182,.5);border-radius:99px;padding:9px 18px;
+  box-shadow:0 14px 38px rgba(255,126,182,.20)}
+.hopNav .logo{font-family:'Baloo 2';font-weight:800;font-size:17px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;text-decoration:none}
+.back{font-size:13.5px;font-weight:700;color:var(--ink);text-decoration:none;background:rgba(255,158,203,.16);border:1.4px dashed rgba(255,126,182,.5);border-radius:99px;padding:6px 13px;transition:.25s}
+.back:hover{background:var(--hong);color:#fff;border-style:solid}
+header nav{display:flex;gap:4px}
+header nav a{font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:99px;transition:.25s;white-space:nowrap}
+header nav a:hover{background:rgba(200,162,255,.28);color:#7a3fd4}
+@media (max-width:820px){header nav a{padding:6px 8px;font-size:13px}.back{display:none}.hopNav{gap:8px;padding:8px 12px}}
+
+.hero{min-height:100svh;display:grid;place-items:center;padding:126px 22px 48px;position:relative}
+.heroNoi{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;max-width:1080px;align-items:center;position:relative;z-index:2}
+.nhanHoSo{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:13.5px;letter-spacing:.6px;
+  background:rgba(255,255,255,.8);border:1.5px dashed rgba(255,126,182,.55);border-radius:99px;padding:8px 16px;color:var(--dim);margin:0 0 16px}
+.nhanHoSo i{width:9px;height:9px;border-radius:50%;background:var(--hong);box-shadow:0 0 0 4px rgba(255,126,182,.22);animation:timNhay 1.8s ease-in-out infinite}
+@keyframes timNhay{50%{transform:scale(1.35);background:var(--tim)}}
+.ten{font-size:clamp(42px,6.2vw,76px);line-height:1.04;margin:0 0 6px;font-weight:800;letter-spacing:.4px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 rgba(255,126,182,.20)) drop-shadow(0 14px 30px rgba(255,126,182,.25))}
+.ten .d1{display:block;font-size:.62em;font-weight:700;opacity:.92}
+.biet{font-size:clamp(16px,2vw,20px);color:var(--dim);margin:0 0 14px}
+.biet b{font-family:'Baloo 2';color:#e5488c;font-size:1.18em}
+.go{font-family:'Baloo 2';font-weight:700;font-size:clamp(17px,2.3vw,24px);min-height:1.6em;margin:0 0 22px;color:#8a4bb8;
+  background:rgba(200,162,255,.16);border:1.5px dashed rgba(200,162,255,.6);border-radius:14px;display:inline-flex;align-items:center;padding:9px 16px;width:fit-content;max-width:100%}
+.conNhay{display:inline-block;width:3px;height:1.15em;margin-left:8px;border-radius:2px;background:var(--hong);animation:nhay .8s steps(2) infinite}
+@keyframes nhay{50%{opacity:0}}
+.hangNhan{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.vaitro,.statChip{display:inline-flex;align-items:center;font-weight:700;font-size:14.5px;border-radius:99px;padding:9px 16px}
+.vaitro{background:linear-gradient(120deg,#ffe1ee,#f0e4ff);color:#c23b7d;border:1.6px solid rgba(255,126,182,.45);box-shadow:0 8px 20px rgba(255,126,182,.18)}
+.statChip{background:rgba(255,255,255,.85);border:1.6px dashed rgba(200,162,255,.6);color:#8a4bb8;box-shadow:0 8px 20px rgba(200,162,255,.18)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btnChinh{display:inline-flex;align-items:center;gap:8px;font-family:'Baloo 2';font-weight:700;font-size:16px;color:#fff;text-decoration:none;
+  background:linear-gradient(115deg,#ff7eb6,#c8a2ff);border-radius:99px;padding:13px 26px;
+  box-shadow:0 14px 32px rgba(255,126,182,.40),inset 0 -3px 0 rgba(0,0,0,.08);transition:.28s}
+.btnChinh:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 42px rgba(255,126,182,.5)}
+.btnGhost{display:inline-flex;align-items:center;gap:8px;font-family:'Baloo 2';font-weight:700;font-size:16px;color:#a45cc7;text-decoration:none;
+  background:rgba(255,255,255,.85);border:1.8px dashed rgba(200,162,255,.65);border-radius:99px;padding:13px 24px;transition:.28s}
+.btnGhost:hover{background:#f6ecff;transform:translateY(-3px)}
+
+.sanhCanh{perspective:1050px;display:grid;place-items:center;position:relative}
+.vongHoa{position:relative;width:min(430px,86vw);aspect-ratio:1;transform-style:preserve-3d;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out;
+  animation:lacThu 7s ease-in-out infinite}
+@keyframes lacThu{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.quanh{position:absolute;inset:-5.5%;animation:quayVong 30s linear infinite;transform-style:preserve-3d}
+@keyframes quayVong{to{transform:rotate(360deg)}}
+.quanh i{position:absolute;top:50%;left:50%;width:30px;height:30px;margin:-15px;border-radius:100% 8% 100% 8%;
+  background:var(--c,#ffb3c1);box-shadow:0 8px 18px rgba(255,126,182,.30);
+  transform:rotate(var(--g)) translateX(0) translateY(calc(min(430px,86vw)*-.52)) rotate(45deg);transform-origin:center}
+.quanh i:nth-child(even){border-radius:8% 100% 8% 100%}
+.noTop{position:absolute;top:-6%;left:50%;translate:-50% 0;font-size:44px;filter:drop-shadow(0 8px 14px rgba(255,126,182,.4));z-index:3;animation:bowNhay 3s ease-in-out infinite}
+@keyframes bowNhay{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(6deg) scale(1.12)}}
+.khungTron{position:absolute;inset:10.5%;border-radius:50%;overflow:hidden;border:7px solid #fff;
+  box-shadow:0 26px 60px rgba(255,126,182,.35),0 6px 18px rgba(200,162,255,.30),inset 0 0 0 2px rgba(255,158,203,.5)}
+.khungTron img{width:100%;height:100%;object-fit:cover;object-position:center bottom;transform:scale(1.02)}
+.vienLop{position:absolute;inset:5.5%;border-radius:50%;border:2px dashed rgba(200,162,255,.55);pointer-events:none}
+.troiBay{position:absolute;font-size:26px;filter:drop-shadow(0 6px 10px rgba(255,126,182,.35));z-index:3}
+.troiBay.tb1{top:12%;left:-4%;animation:troiNho1 4.4s ease-in-out infinite}
+.troiBay.tb2{bottom:16%;right:-6%;animation:troiNho2 5.2s ease-in-out infinite}
+.troiBay.tb3{top:56%;left:-9%;animation:troiNho1 6s ease-in-out infinite 1.2s}
+@keyframes troiNho1{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-13px) rotate(8deg)}}
+@keyframes troiNho2{0%,100%{transform:translateY(0) rotate(8deg)}50%{transform:translateY(-15px) rotate(-7deg)}}
+.via{position:absolute;inset:-24%;z-index:-1;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,158,203,.30),rgba(200,162,255,.22) 46%,transparent 70%);
+  filter:blur(6px);animation:viaTh 5s ease-in-out infinite}
+@keyframes viaTh{0%,100%{opacity:.75;scale:1}50%{opacity:1;scale:1.06}}
+
+.bangChay{transform:rotate(-1.4deg);margin:6px -8px 0;overflow:hidden;position:relative;z-index:3;
+  background:linear-gradient(90deg,#ff9ecb,#c8a2ff 46%,#ffc9a3);
+  border-top:2.4px dashed rgba(255,255,255,.85);border-bottom:2.4px dashed rgba(255,255,255,.85);
+  box-shadow:0 14px 34px rgba(255,126,182,.30)}
+.bangChay .vong{display:flex;width:max-content;animation:chayBang 24s linear infinite}
+@keyframes chayBang{to{transform:translateX(-50%)}}
+.bangChay .gom{display:flex;align-items:center;padding:13px 0}
+.bangChay i{font-style:normal;font-family:'Baloo 2';font-weight:700;font-size:16.5px;color:#fff;letter-spacing:.8px;padding:0 18px;white-space:nowrap;text-shadow:0 2px 6px rgba(0,0,0,.14)}
+.bangChay i.k{font-size:15px;padding:0}
+
+.khu{max-width:1080px;margin:0 auto;padding:74px 22px 10px;position:relative}
+.nhanMuc{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.6px;color:#c23b7d;text-transform:uppercase;
+  background:rgba(255,158,203,.15);border:1.4px dashed rgba(255,126,182,.5);border-radius:99px;padding:6px 15px;margin:0 0 10px}
+.khu h2{font-size:clamp(28px,4.4vw,44px);font-weight:800;margin:0 0 28px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(255,126,182,.15))}
+
+.sanhThe{perspective:1100px;display:grid;place-items:center;padding:26px 0 8px}
+.theVang{position:relative;width:min(540px,94vw);border-radius:24px;padding:30px 34px;display:flex;align-items:center;gap:24px;
+  background:linear-gradient(160deg,#fff3b0 0%,#ffd54f 48%,#ffb300 100%);
+  transform:rotate(-2deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out;
+  box-shadow:0 32px 70px rgba(255,179,0,.38),0 8px 22px rgba(255,179,0,.28),inset 0 2px 0 rgba(255,255,255,.6);
+  overflow:hidden}
+.theVang::before{content:"";position:absolute;inset:10px;border:2px dashed rgba(255,255,255,.65);border-radius:16px;pointer-events:none}
+.theVang::after{content:"";position:absolute;top:-60%;left:-30%;width:44%;height:220%;transform:rotate(22deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  animation:quetSang 3.5s ease-in-out infinite;pointer-events:none}
+@keyframes quetSang{0%{left:-45%}55%,100%{left:135%}}
+.theVang .luc{position:absolute;font-size:22px;opacity:.9}
+.theVang .luc.l1{top:8px;left:14px}
+.theVang .luc.l2{bottom:6px;right:16px}
+.theAnh{flex:0 0 auto;width:118px;height:118px;border-radius:50%;overflow:hidden;border:5px solid #fff;
+  box-shadow:0 10px 26px rgba(0,0,0,.22);transform:rotate(2deg);background:#fff}
+.theAnh img{width:100%;height:100%;object-fit:cover;object-position:center}
+.theChu{position:relative;z-index:2}
+.theTieuDe{margin:0 0 2px;font-weight:700;font-size:13.5px;color:rgba(122,74,0,.85)}
+.theTieuDe b{color:#9a5b00}
+.theVang h3{margin:0 0 6px;font-size:clamp(21px,3vw,27px);font-weight:800;color:#5b3a00;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.theDoi{margin:0;font-size:14.5px;font-weight:600;color:rgba(91,58,0,.85)}
+.saoVang{margin:7px 0 0;color:#e69a00;font-size:17px;letter-spacing:3px;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.bongThe{width:min(430px,70vw);height:26px;margin:16px auto 0;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,179,0,.32),transparent);animation:bongThe 3.6s ease-in-out infinite}
+@keyframes bongThe{0%,100%{transform:scaleX(1);opacity:.75}50%{transform:scaleX(.9);opacity:.45}}
+
+.thiep{position:relative;background:var(--card);border:2px dashed rgba(255,126,182,.4);border-radius:26px;
+  padding:34px 38px;box-shadow:0 24px 56px rgba(255,126,182,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:hidden}
+.thiep::after{content:"🎀";position:absolute;right:18px;bottom:10px;font-size:44px;opacity:.16;transform:rotate(-12deg)}
+.thiep p{margin:0;font-size:clamp(16px,2.1vw,19.5px);font-weight:600;line-height:1.85;color:var(--ink)}
+.thiep b{color:#e5488c;font-size:1.12em}
+.ky{transition:opacity .2s ease}
+.ky.an{opacity:0}
+
+.soTin{display:grid;grid-template-columns:1.25fr .85fr;gap:30px;align-items:start}
+.trangSo{background:var(--card);border-radius:22px;border:2px dashed rgba(200,162,255,.45);padding:8px 28px 16px;
+  box-shadow:0 20px 48px rgba(200,162,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.soTin dl{display:grid;grid-template-columns:auto 1fr;margin:0}
+.soTin dt{font-family:'Baloo 2';font-weight:700;color:#8a4bb8;font-size:15.5px;padding:13px 18px 13px 6px;white-space:nowrap}
+.soTin dd{margin:0;font-weight:700;color:var(--ink);font-size:15.5px;padding:13px 6px;border-bottom:1.6px dashed rgba(91,42,70,.14)}
+.soTin dt{border-bottom:1.6px dashed rgba(91,42,70,.14)}
+.soTin dt:last-of-type,.soTin dd:last-of-type{border-bottom:none}
+.soTin dl:nth-child(odd) dd{color:#d14a8c}
+.anhKeo{position:relative;background:#fff;padding:12px 12px 46px;border-radius:6px;transform:rotate(2.6deg);
+  box-shadow:0 26px 54px rgba(255,126,182,.30),0 6px 16px rgba(200,162,255,.22);transition:.3s}
+.anhKeo:hover{transform:rotate(0deg) scale(1.02)}
+.anhKeo img{width:100%;aspect-ratio:4/4.4;object-fit:cover;border-radius:3px;background:#ffe4f0}
+.washi{position:absolute;width:118px;height:36px;background:linear-gradient(100deg,rgba(255,158,203,.6),rgba(200,162,255,.6));
+  box-shadow:0 4px 10px rgba(91,42,70,.14);opacity:.92}
+.washi.w1{top:-15px;left:-26px;transform:rotate(-38deg)}
+.washi.w2{top:-13px;right:-24px;transform:rotate(34deg);background:linear-gradient(100deg,rgba(168,230,207,.65),rgba(155,216,242,.6))}
+.chipDuoi{position:absolute;left:0;right:0;bottom:12px;margin:0;text-align:center;font-family:'Baloo 2';font-weight:700;font-size:15.5px;color:#c23b7d}
+
+.duongWrap{position:relative;padding:6px 0 6px}
+.duongWrap .duong{position:absolute;left:50%;top:4px;bottom:4px;border-left:3px dashed rgba(255,126,182,.55);transform:translateX(-50%)}
+.buocLe{position:relative;width:calc(50% - 46px);margin-bottom:26px}
+.buocLe.phaiNua{margin-left:auto}
+.nut{position:absolute;top:22px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:21px;z-index:2;
+  background:linear-gradient(135deg,#fff,#ffe6f2);border:2.5px solid var(--hong);
+  box-shadow:0 10px 22px rgba(255,126,182,.35)}
+.buocLe.traiNua .nut{right:-69px}
+.buocLe.phaiNua .nut{left:-69px}
+.tl{position:relative;background:var(--card);border:2px dashed rgba(200,162,255,.42);border-radius:20px;padding:20px 24px;
+  box-shadow:0 18px 42px rgba(200,162,255,.16);transition:.3s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tl:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:0 26px 52px rgba(255,126,182,.22)}
+.tl b{font-family:'Baloo 2';font-weight:800;font-size:17.5px;color:#8a4bb8;display:block;margin-bottom:6px}
+.tl p{margin:0;font-weight:600;font-size:15px;line-height:1.7;color:var(--dim)}
+.tl.noiBat{background:linear-gradient(140deg,#fff6c9,#ffe3ee 62%,#f2e4ff);border:2.4px solid rgba(255,190,66,.75);
+  box-shadow:0 22px 50px rgba(255,190,66,.30)}
+.tl.noiBat b{color:#c96a00}
+.tl.noiBat p{color:#8a5520}
+.tagHTML{display:inline-block;margin-top:10px;font-family:'Baloo 2';font-weight:700;font-size:12.5px;color:#fff;
+  background:linear-gradient(120deg,#ff7eb6,#c8a2ff);border-radius:99px;padding:5px 14px;letter-spacing:.6px}
+@media (max-width:760px){
+  .duongWrap .duong{left:22px;transform:none}
+  .buocLe{width:100%;margin-left:56px!important}
+  .buocLe.traiNua .nut,.buocLe.phaiNua .nut{left:-56px;right:auto}
+}
+
+.keo{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.keo>div{--kc:#ffd6e5;text-align:center;border-radius:22px;padding:26px 14px 22px;background:var(--kc);position:relative;overflow:hidden;
+  border:2px solid rgba(255,255,255,.9);box-shadow:0 14px 34px rgba(91,42,70,.10);transition:.3s}
+.keo>div::after{content:"";position:absolute;inset:0;background:radial-gradient(90px 60px at 50% -8%,rgba(255,255,255,.85),transparent);pointer-events:none}
+.keo>div:hover{transform:translateY(-8px) rotate(-2deg);box-shadow:0 24px 48px rgba(255,126,182,.26)}
+.keo .ic{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#fff;font-size:30px;
+  box-shadow:0 8px 18px rgba(91,42,70,.14),inset 0 -3px 0 rgba(91,42,70,.05);margin-bottom:12px}
+.keo h3{margin:0;font-weight:800;font-size:17px;color:#5b2a46}
+.keo>div:nth-child(1){--kc:#ffd6e5}.keo>div:nth-child(2){--kc:#eadcff}
+.keo>div:nth-child(3){--kc:#fff1c2}.keo>div:nth-child(4){--kc:#d9f4e8}
+.keo>div:nth-child(5){--kc:#ffe9d6}.keo>div:nth-child(6){--kc:#d9edf9}
+
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative}
+.fact{display:flex;align-items:center;gap:14px;background:#fff;border:2px dashed rgba(255,126,182,.5);border-radius:20px;
+  padding:20px 22px;font-family:'Baloo 2';font-weight:700;font-size:16px;color:var(--ink);
+  box-shadow:0 16px 38px rgba(255,126,182,.16);transition:.3s}
+.fact i{font-style:normal;font-size:26px;flex:0 0 auto}
+.fact:nth-child(1){transform:rotate(-1.4deg)}
+.fact:nth-child(2){transform:rotate(1deg)}
+.fact:nth-child(3){transform:rotate(-.8deg)}
+.fact:hover{transform:rotate(0) translateY(-6px);border-style:solid;border-color:var(--tim);box-shadow:0 22px 46px rgba(200,162,255,.3)}
+
+.khuUoc{position:relative;text-align:center;padding:110px 22px 100px;overflow:hidden}
+.chuNen{position:absolute;top:50%;left:50%;transform:translate(-50%,-54%);font-family:'Baloo 2';font-weight:800;
+  font-size:clamp(64px,13vw,168px);letter-spacing:.06em;color:transparent;pointer-events:none;white-space:nowrap;
+  -webkit-text-stroke:1.6px rgba(255,126,182,.34)}
+.sanhCau{position:relative;width:210px;height:210px;margin:0 auto 34px;animation:cauNoi 4.6s ease-in-out infinite}
+@keyframes cauNoi{0%,100%{translate:0 0}50%{translate:0 -18px}}
+.cau{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 32% 26%,#ffffff 0%,#ffe7f3 30%,#e3c8ff 66%,#b98cff 100%);
+  box-shadow:inset -20px -26px 50px rgba(150,80,255,.35),inset 16px 18px 38px rgba(255,255,255,.9),
+    0 34px 64px rgba(200,162,255,.45);display:grid;place-items:center}
+.cau span{font-size:44px;filter:drop-shadow(0 4px 10px rgba(150,80,255,.4))}
+.vanhNgon{position:absolute;inset:-26px;border-radius:50%;border:2px dashed rgba(200,162,255,.6);pointer-events:none;
+  animation:vanhQuay 16s linear infinite}
+@keyframes vanhQuay{to{transform:rotate(360deg)}}
+.vanhNgon::before{content:"✦";position:absolute;top:-9px;left:50%;translate:-50% 0;color:var(--tim);font-size:17px}
+.lapLanhCau{position:absolute;color:#ff7eb6;pointer-events:none;animation:lapLanhCau 2.4s ease-in-out infinite}
+.lapLanhCau.s1{top:-16px;right:6px;font-size:19px}
+.lapLanhCau.s2{bottom:2px;left:-14px;font-size:15px;animation-delay:.8s}
+.lapLanhCau.s3{top:40%;right:-22px;font-size:13px;animation-delay:1.5s}
+@keyframes lapLanhCau{0%,100%{opacity:.25;scale:.8}50%{opacity:1;scale:1.15}}
+.bongCau{width:150px;height:22px;margin:-6px auto 0;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(200,162,255,.4),transparent);animation:bongCau 4.6s ease-in-out infinite}
+@keyframes bongCau{0%,100%{transform:scaleX(1);opacity:.7}50%{transform:scaleX(.82);opacity:.4}}
+.loiUoc{position:relative;font-size:clamp(26px,4.6vw,46px);font-weight:800;margin:0;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 14px rgba(255,126,182,.35))}
+.khuUoc h2{margin-bottom:6px}
+
+.bangAnh{position:relative;background:rgba(255,255,255,.55);border:2px dashed rgba(200,162,255,.45);border-radius:30px;
+  padding:64px 30px 44px;box-shadow:0 24px 56px rgba(200,162,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.dayNgang{position:absolute;top:22px;left:5%;right:5%;height:3px;
+  background:repeating-linear-gradient(90deg,var(--hong) 0 9px,transparent 9px 16px);border-radius:99px;opacity:.8}
+.polaHang{display:flex;justify-content:center;gap:clamp(24px,6vw,70px);flex-wrap:wrap}
+.pola{position:relative;width:min(252px,74vw);background:#fff;padding:11px 11px 14px;border-radius:4px;
+  box-shadow:0 22px 48px rgba(91,42,70,.22);transform-origin:top center;
+  animation:lacLac var(--t,5.4s) ease-in-out infinite alternate;animation-delay:var(--d,0s);transition:box-shadow .3s}
+@keyframes lacLac{from{transform:rotate(-1.7deg)}to{transform:rotate(1.7deg)}}
+.pola:hover{animation-play-state:paused;transform:rotate(0) scale(1.05);z-index:3;box-shadow:0 30px 60px rgba(91,42,70,.3)}
+.pola .kep{position:absolute;top:-13px;left:50%;translate:-50% 0;width:38px;height:22px;border-radius:7px;z-index:2;
+  background:linear-gradient(180deg,#f7c66b,#dd9f3e);box-shadow:0 5px 10px rgba(91,42,70,.3),inset 0 2px 0 rgba(255,255,255,.5)}
+.pola .kep::after{content:"";position:absolute;top:4px;left:50%;translate:-50% 0;width:9px;height:9px;border-radius:50%;background:rgba(91,42,70,.3);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.pola .noGoc{position:absolute;top:-30px;right:6px;font-size:24px;filter:drop-shadow(0 4px 8px rgba(255,126,182,.35));z-index:2}
+.pola .khungPola{overflow:hidden;background:#ffeef5;aspect-ratio:1/1.06}
+.pola img{width:100%;height:100%;object-fit:cover;object-position:var(--p,center bottom);transform:scale(var(--z,1))}
+.pola p{margin:10px 2px 2px;text-align:center;font-family:'Baloo 2';font-weight:700;font-size:16px;color:var(--ink)}
+
+.thuMoi{position:relative;background:linear-gradient(140deg,rgba(255,255,255,.9),rgba(255,224,239,.85) 60%,rgba(240,228,255,.85));
+  border:2px dashed rgba(255,126,182,.5);border-radius:28px;padding:46px 34px;text-align:center;
+  box-shadow:0 26px 60px rgba(255,126,182,.22);overflow:hidden}
+.thuMoi::before{content:"🌸";position:absolute;top:-12px;left:18px;font-size:52px;opacity:.22;transform:rotate(-18deg)}
+.thuMoi::after{content:"💌";position:absolute;bottom:-14px;right:22px;font-size:56px;opacity:.22;transform:rotate(14deg)}
+.cauQuote{font-family:'Baloo 2';font-weight:800;font-size:clamp(22px,3.4vw,34px);margin:0 0 22px;color:var(--ink);position:relative;z-index:1}
+footer{margin-top:90px;padding:44px 20px 40px;text-align:center;position:relative;
+  background:linear-gradient(180deg,rgba(255,224,239,0),rgba(255,214,232,.55) 40%,rgba(238,224,255,.6))}
+.chan{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.9);border:1.8px dashed rgba(255,126,182,.55);
+  border-radius:99px;padding:10px 18px;font-weight:700;font-size:14.5px;color:var(--ink);text-decoration:none;transition:.28s;box-shadow:0 10px 24px rgba(255,126,182,.16)}
+.chip:hover{background:var(--hong);color:#fff;border-style:solid;transform:translateY(-3px)}
+footer>p{margin:0;font-weight:700;font-size:14.5px;color:var(--dim)}
+
+.lenDau{position:fixed;right:18px;bottom:18px;z-index:70;width:50px;height:50px;border:none;border-radius:50%;cursor:pointer;
+  font-size:20px;font-weight:800;color:#fff;background:linear-gradient(135deg,#ff7eb6,#c8a2ff);
+  box-shadow:0 14px 30px rgba(255,126,182,.45);opacity:0;pointer-events:none;transform:translateY(14px);transition:.3s}
+.lenDau.bat{opacity:1;pointer-events:auto;transform:none}
+.lenDau:hover{transform:translateY(-4px)}
+
+@media (max-width:900px){
+  .heroNoi{grid-template-columns:1fr;gap:40px;text-align:center}
+  .sanhCanh{order:-1}
+  .go{margin-inline:auto}
+  .hangNhan,.cta{justify-content:center}
+  .soTin{grid-template-columns:1fr}
+  .anhKeo{max-width:380px;margin:0 auto}
+  .keo{grid-template-columns:repeat(2,1fr)}
+  .facts{grid-template-columns:1fr}
+  .fact:nth-child(n){transform:none}
+  .bangChay i{font-size:14.5px}
+  .theVang{flex-direction:column;text-align:center;padding:26px 22px;transform:rotate(-1.4deg)}
+}
+@media (max-width:480px){
+  header nav{gap:2px}
+  header nav a{padding:5px 6px;font-size:12px}
+  .hopNav{padding:7px 10px;gap:6px}
+  .hopNav .logo{font-size:15px}
+  .keo{grid-template-columns:1fr 1fr;gap:12px}
+  .keo>div{padding:18px 8px 16px}
+  .keo .ic{width:52px;height:52px;font-size:26px}
+  .keo h3{font-size:14.5px}
+  .thiep{padding:26px 22px}
+  .soTin dt{white-space:normal;font-size:14px}
+  .soTin dd{font-size:14px}
+  .ten{font-size:clamp(34px,10vw,44px)}
+}
+
 </style>
 </head>
 <body>
+
+<div class="troi" aria-hidden="true">
+  <div class="tangMay mayXa" id="mayXa"></div>
+  <div class="tangMay mayGan" id="mayGan"></div>
+  <div class="tangMay" id="canhTroi"></div>
+  <i class="bong" style="--t:14s;--d:-2s;left:12%;width:26px;height:26px"></i>
+  <i class="bong" style="--t:18s;--d:-9s;left:64%;width:38px;height:38px"></i>
+  <i class="bong" style="--t:15s;--d:-6s;left:84%;width:20px;height:20px"></i>
+  <i class="bong" style="--t:21s;--d:-14s;left:38%;width:32px;height:32px"></i>
+  <i class="bong" style="--t:17s;--d:-11s;left:52%;width:16px;height:16px"></i>
+</div>
+
 <header>
-  <a class="back" href="index.html">← Về trang chủ</a>
-  <nav><a href="#gioithieu">Giới thiệu</a><a href="#hanhtrinh">Hành trình</a><a href="#sothich">Sở thích</a><a href="#anh">Ảnh</a><a href="#lienhe">Liên hệ</a></nav>
-</header>
-<main>
-  <div class="hero">
-    <div class="ring">
-      <span class="no">🎀</span><span class="sao">✨</span>
-      <div class="avatar"><img src="nguyen.jpg" alt="Phạm Thị Trang Nguyên" style="--p:center bottom" fetchpriority="high" decoding="async"></div>
-    </div>
-    <div>
-      <h1>Phạm Thị Trang Nguyên</h1>
-      <p class="biet">Biệt danh: <b>Changg 💕</b></p>
-      <p class="go"><span id="go"></span></p>
-      <span class="vaitro">🎀 Dễ thương, xinh gái</span>
-      <div class="stats">
-        <div class="stat"><b>Lớp 12C6</b></div>
-      </div>
-    </div>
+  <div class="hopNav">
+    <a class="logo" href="#gioithieu">🎀 Changg</a>
+    <a class="back" href="index.html">← Về trang chủ</a>
+    <nav><a href="#gioithieu">Giới thiệu</a><a href="#hanhtrinh">Hành trình</a><a href="#sothich">Sở thích</a><a href="#anh">Ảnh</a><a href="#lienhe">Liên hệ</a></nav>
   </div>
-  <div class="khu">
-    <h2>💳Thẻ thành viên</h2>
-    <div class="cot2">
-      <div class="the">
-        <div class="dau"><span>...</span><span>12C6</span></div>
-        <div class="than">
-          <div class="nho"><img src="nguyenchumo.jpg" alt="Trang Nguyên" loading="lazy" decoding="async"></div>
-          <div>
-            <h3>Phạm Thị Trang Nguyên</h3>
-            <p>Thành viên: Tường · Nguyên · Bảo</p>
-            <p>Trường: THPT Sơn Mỹ</p>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="heroNoi">
+      <div class="trai">
+        <p class="nhanHoSo rv" style="--i:0"><i aria-hidden="true"></i>Hồ sơ thành viên — 02</p>
+        <h1 class="ten rv" style="--i:1"><span class="d1">Phạm Thị</span>Trang Nguyên</h1>
+        <p class="biet rv" style="--i:2">Biệt danh: <b>Changg 💕</b></p>
+        <p class="go rv" style="--i:3"><span id="go" data-text="Dễ thương, cá tính và sôi động ♥"></span><i class="conNhay" aria-hidden="true"></i></p>
+        <div class="hangNhan rv" style="--i:4">
+          <span class="vaitro">🎀 Dễ thương, xinh gái</span>
+          <span class="statChip"><b>🎓 Lớp 12C6</b></span>
+        </div>
+        <div class="cta rv" style="--i:5">
+          <a class="btnChinh" href="#gioithieu">Khám phá hồ sơ ↓</a>
+          <a class="btnGhost" href="https://www.instagram.com/mei_tn7?hvrq=eHplaWxnejgyejQx" target="_blank" rel="noopener">💬 Instagram</a>
+        </div>
+      </div>
+      <div class="phai rv" style="--i:2">
+        <div class="sanhCanh" id="sanhCanh">
+          <div class="vongHoa dungOff" id="canh">
+            <i class="via" aria-hidden="true"></i>
+            <div class="quanh" aria-hidden="true">
+              <i style="--g:0deg;--c:#ffb3c1"></i><i style="--g:45deg;--c:#e3c8ff"></i>
+              <i style="--g:90deg;--c:#fff1b8"></i><i style="--g:135deg;--c:#ffd9c0"></i>
+              <i style="--g:180deg;--c:#c9f0e0"></i><i style="--g:225deg;--c:#ffc6dd"></i>
+              <i style="--g:270deg;--c:#d9edf9"></i><i style="--g:315deg;--c:#e8ccff"></i>
+            </div>
+            <div class="khungTron"><img src="nguyen.jpg" alt="Phạm Thị Trang Nguyên" fetchpriority="high" decoding="async"></div>
+            <i class="vienLop" aria-hidden="true"></i>
+            <span class="noTop" aria-hidden="true">🎀</span>
+            <span class="troiBay tb1" aria-hidden="true">✨</span>
+            <span class="troiBay tb2" aria-hidden="true">💕</span>
+            <span class="troiBay tb3" aria-hidden="true">🌸</span>
           </div>
         </div>
-        <div class="sao">★★★★★</div>
       </div>
     </div>
+  </section>
+
+  <div class="bangChay dungOff" aria-hidden="true">
+    <div class="vong">
+      <span class="gom"><i>Trang Nguyên</i><i class="k">🎀</i><i>Changg</i><i class="k">💕</i><i>Lớp 12C6</i><i class="k">✨</i><i>THPT Sơn Mỹ</i><i class="k">🎀</i><i>Tiếng Anh</i><i class="k">💕</i><i>Nữ doanh nhân quốc tế</i><i class="k">✨</i></span>
+      <span class="gom"><i>Trang Nguyên</i><i class="k">🎀</i><i>Changg</i><i class="k">💕</i><i>Lớp 12C6</i><i class="k">✨</i><i>THPT Sơn Mỹ</i><i class="k">🎀</i><i>Tiếng Anh</i><i class="k">💕</i><i>Nữ doanh nhân quốc tế</i><i class="k">✨</i></span>
+    </div>
   </div>
-  <div class="khu" id="gioithieu">
+
+  <section class="khu rv">
+    <p class="nhanMuc">Thẻ đại diện</p>
+    <h2>💳 Thẻ thành viên</h2>
+    <div class="sanhThe">
+      <div class="theVang dungOff" id="the">
+        <i class="luc l1" aria-hidden="true">🌸</i>
+        <i class="luc l2" aria-hidden="true">✨</i>
+        <div class="theAnh"><img src="nguyenchumo.jpg" alt="Trang Nguyên" loading="lazy" decoding="async"></div>
+        <div class="theChu">
+          <p class="theTieuDe"><b>✦ 12C6</b></p>
+          <h3>Phạm Thị Trang Nguyên</h3>
+          <p class="theDoi">Thành viên: Tường · Nguyên · Bảo</p>
+          <p class="theDoi">Trường: THPT Sơn Mỹ</p>
+          <p class="saoVang">★★★★★</p>
+        </div>
+      </div>
+      <i class="bongThe" aria-hidden="true"></i>
+    </div>
+  </section>
+
+  <section class="khu rv" id="gioithieu">
+    <p class="nhanMuc">Giới thiệu</p>
     <h2>👋 Giới thiệu bản thân</h2>
-    <div class="glass">
-      <p>Chào cô và các bạn, em là<b> Trang Nguyên</b>, học sinh lớp 12C6 trường THPT Sơn Mỹ, Rất vui vì được đồng hành cùng mọi người!!. Dưới đây là phần giới thiệu một vài nét cơ bản về bản thân em góp phần thuận lợi việc tìm hiểu này😍😍💕</p>
+    <div class="thiep">
+      <p id="gtText">Chào cô và các bạn, em là<b> Trang Nguyên</b>, học sinh lớp 12C6 trường THPT Sơn Mỹ, Rất vui vì được đồng hành cùng mọi người!!. Dưới đây là phần giới thiệu một vài nét cơ bản về bản thân em góp phần thuận lợi việc tìm hiểu này😍😍💕</p>
     </div>
-  </div>
-  <div class="khu">
+  </section>
+
+  <section class="khu rv">
+    <p class="nhanMuc">Hồ sơ cá nhân</p>
     <h2>📋 Thông tin cá nhân</h2>
-    <div class="cot2">
-      <div class="glass tt"><dl>
-          <dt>Họ và tên</dt><dd>Phạm Thị Trang Nguyên</dd>
-          <dt>Biệt danh</dt><dd>Changg</dd>
-          <dt>Giới tính</dt><dd>Nữ</dd>
-          <dt>Ngày sinh</dt><dd>24/01/2009</dd>
-          <dt>Lớp</dt><dd>12C6</dd>
-          <dt>Trường</dt><dd>THPT Sơn Mỹ</dd>
-          <dt>Môn yêu thích</dt><dd>Tiếng Anh</dd>
-          <dt>Màu yêu thích</dt><dd>Hồng, xanh nước </dd>
-          <dt>Món yêu thích</dt><dd>Ăn gì cũng được</dd>
-        </dl></div>
-      <div class="glass kn">
+    <div class="soTin">
+      <div class="trangSo">
+        <dl>
+          <dt style="--i:0">Họ và tên</dt><dd style="--i:1">Phạm Thị Trang Nguyên</dd>
+          <dt style="--i:2">Biệt danh</dt><dd style="--i:3">Changg</dd>
+          <dt style="--i:4">Giới tính</dt><dd style="--i:5">Nữ</dd>
+          <dt style="--i:6">Ngày sinh</dt><dd style="--i:7">24/01/2009</dd>
+          <dt style="--i:8">Lớp</dt><dd style="--i:9">12C6</dd>
+          <dt style="--i:10">Trường</dt><dd style="--i:11">THPT Sơn Mỹ</dd>
+          <dt style="--i:12">Môn yêu thích</dt><dd style="--i:13">Tiếng Anh</dd>
+          <dt style="--i:14">Màu yêu thích</dt><dd style="--i:15">Hồng, xanh nước</dd>
+          <dt style="--i:16">Món yêu thích</dt><dd style="--i:17">Ăn gì cũng được</dd>
+        </dl>
+      </div>
+      <div class="anhKeo">
+        <i class="washi w1" aria-hidden="true"></i>
+        <i class="washi w2" aria-hidden="true"></i>
         <img src="nguyenhoa.jpg" alt="Phạm Thị Trang Nguyên" loading="lazy" decoding="async">
-        <p>📸 Khoảnh khắc đáng nhớ</p>
+        <p class="chipDuoi">📸 Khoảnh khắc đáng nhớ</p>
       </div>
     </div>
-  </div>
-  <div class="khu" id="hanhtrinh">
-    <h2>🛤️ Hành trình</h2>
-    <div class="glass"><div class="tl">
-      <div><b>Lớp 10 · Bước vào THPT Sơn Mỹ</b><span>Những ngày đầu bỡ ngỡ nhưng đầy háo hức, làm quen với thầy cô và bạn bè mới.</span></div>
-      <div><b>Lớp 11 · Gắn bó với tập thể</b><span>Có thêm nhiều kỷ niệm, nhiều tiếng cười và nhiều bài học quý giá.</span></div>
-      <div><b>Lớp 12 · Lớp 12C6</b><span>Năm cuối cấp, năm của những nỗ lực lớn và cũng là năm đáng nhớ nhất. đạt nguyện vọng 1 và trở thành 1 UELER. Biết ơn Love You ↗️95025</span></div>
-      <div><b>Bài thực hành Tin học 12</b><span>Cùng nhóm thiết kế trang web giới thiệu về nhóm bằng HTML.</span></div>
-    </div></div>
-  </div>
-  <div class="khu" id="sothich">
+  </section>
+
+  <section class="khu rv" id="hanhtrinh">
+    <p class="nhanMuc">Hành trình</p>
+    <h2>🌸 Hành trình học đường</h2>
+    <div class="duongWrap">
+      <i class="duong" aria-hidden="true"></i>
+      <div class="buocLe traiNua rv" style="--i:0">
+        <span class="nut" aria-hidden="true">🌸</span>
+        <div class="tl"><b>Lớp 10 · Bước vào THPT Sơn Mỹ</b><p>Những ngày đầu bỡ ngỡ nhưng đầy háo hức, làm quen với thầy cô và bạn bè mới.</p></div>
+      </div>
+      <div class="buocLe phaiNua rv" style="--i:1">
+        <span class="nut" aria-hidden="true">💕</span>
+        <div class="tl"><b>Lớp 11 · Gắn bó với tập thể</b><p>Có thêm nhiều kỷ niệm, nhiều tiếng cười và nhiều bài học quý giá.</p></div>
+      </div>
+      <div class="buocLe traiNua rv" style="--i:2">
+        <span class="nut" aria-hidden="true">✨</span>
+        <div class="tl"><b>Lớp 12 · Lớp 12C6</b><p>Năm cuối cấp, năm của những nỗ lực lớn và cũng là năm đáng nhớ nhất. đạt nguyện vọng 1 và trở thành 1 UELER. Biết ơn Love You ↗️95025</p></div>
+      </div>
+      <div class="buocLe phaiNua rv" style="--i:3">
+        <span class="nut" aria-hidden="true">🎀</span>
+        <div class="tl noiBat"><b>Bài thực hành Tin học 12</b><p>Cùng nhóm thiết kế trang web giới thiệu về nhóm bằng HTML.</p><span class="tagHTML">&lt;/&gt; HTML · Nhóm 3 thành viên</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="khu rv" id="sothich">
+    <p class="nhanMuc">Sở thích</p>
     <h2>❤️ Sở thích</h2>
-    <div class="cot">
-      <div class="glass sothich"><span class="ic">📷</span><h3>Chụp ảnh</h3></div>
-      <div class="glass sothich"><span class="ic">🎀</span><h3>Làm đẹp</h3></div>
-      <div class="glass sothich"><span class="ic">🎧</span><h3>Nghe nhạc</h3></div>
-      <div class="glass sothich"><span class="ic">🙋</span><h3>Đi chơi</h3></div>
-      <div class="glass sothich"><span class="ic">📚</span><h3>Học tập</h3></div>
-      <div class="glass sothich"><span class="ic">🎬</span><h3>Xem phim</h3></div>
+    <div class="keo">
+      <div class="rv" style="--i:0"><span class="ic">📷</span><h3>Chụp ảnh</h3></div>
+      <div class="rv" style="--i:1"><span class="ic">🎀</span><h3>Làm đẹp</h3></div>
+      <div class="rv" style="--i:2"><span class="ic">🎧</span><h3>Nghe nhạc</h3></div>
+      <div class="rv" style="--i:3"><span class="ic">🙋</span><h3>Đi chơi</h3></div>
+      <div class="rv" style="--i:4"><span class="ic">📚</span><h3>Học tập</h3></div>
+      <div class="rv" style="--i:5"><span class="ic">🎬</span><h3>Xem phim</h3></div>
     </div>
-  </div>
-  <div class="khu">
+  </section>
+
+  <section class="khu rv">
+    <p class="nhanMuc">Tư duy</p>
     <h2>🌟 Suy nghĩ của mình</h2>
-    <div class="cot">
-      <div class="glass fact"><i>🌈</i>Luôn vui vẻ và lạc quan</div>
-      <div class="glass fact"><i>🎯</i>Làm gì cũng cố gắng hết mình</div>
-      <div class="glass fact"><i>🌏</i>Đi khám phá thế giới</div>
+    <div class="facts dungOff">
+      <div class="fact rv" style="--i:0"><i>🌈</i>Luôn vui vẻ và lạc quan</div>
+      <div class="fact rv" style="--i:1"><i>🎯</i>Làm gì cũng cố gắng hết mình</div>
+      <div class="fact rv" style="--i:2"><i>🌏</i>Đi khám phá thế giới</div>
     </div>
-  </div>
-  <div class="khu">
-    <h2>🚀 Ước mơ</h2>
-    <div class="glass uocmo"><div class="to">Trở thành 1 nữ doanh nhân quốc tế ✨</div></div>
-  </div>
-  <div class="khu" id="anh">
+  </section>
+
+  <section class="khuUoc rv dungOff">
+    <span class="chuNen" aria-hidden="true">DREAM BIG</span>
+    <div class="sanhCau" aria-hidden="true">
+      <div class="cau"><span>💲💰</span></div>
+      <i class="vanhNgon"></i>
+      <i class="lapLanhCau s1">✦</i>
+      <i class="lapLanhCau s2">✦</i>
+      <i class="lapLanhCau s3">✦</i>
+    </div>
+    <i class="bongCau" aria-hidden="true"></i>
+    <p class="nhanMuc">Ước mơ</p>
+    <h2>🚀 Ước mơ của mình</h2>
+    <p class="loiUoc">Trở thành 1 nữ doanh nhân quốc tế ✨</p>
+  </section>
+
+  <section class="khu rv" id="anh">
+    <p class="nhanMuc">Kỷ niệm</p>
     <h2>📸 Album ảnh</h2>
-    <div class="album">
-      <div class="pola"><div><img src="nguyenbien.jpg" alt="Trang Nguyên" style="--p:center bottom;--z:1.6;--o:center bottom" loading="lazy" decoding="async"></div><p>1 chút đáng yêu ☀️</p></div>
-      <div class="pola"><div><img src="trangnguyen.jpg" alt="Trang Nguyên" style="--z:1.45;--o:center bottom" loading="lazy" decoding="async"></div><p>Một góc thật xinh 🌸</p></div>
+    <div class="bangAnh dungOff">
+      <i class="dayNgang" aria-hidden="true"></i>
+      <div class="polaHang">
+        <div class="pola rv" style="--i:0;--t:5.6s">
+          <i class="kep" aria-hidden="true"></i>
+          <span class="noGoc" aria-hidden="true">🎀</span>
+          <div class="khungPola"><img src="nguyenbien.jpg" alt="Trang Nguyên" style="--p:center bottom;--z:1.6" loading="lazy" decoding="async"></div>
+          <p>1 chút đáng yêu ☀️</p>
+        </div>
+        <div class="pola rv" style="--i:1;--t:6.4s;--d:-2.8s">
+          <i class="kep" aria-hidden="true"></i>
+          <span class="noGoc" aria-hidden="true">🎀</span>
+          <div class="khungPola"><img src="trangnguyen.jpg" alt="Trang Nguyên" style="--z:1.45" loading="lazy" decoding="async"></div>
+          <p>Một góc thật xinh 🌸</p>
+        </div>
+      </div>
     </div>
-  </div>
-  <div class="khu" id="lienhe">
+  </section>
+
+  <section class="khu rv" id="lienhe">
+    <p class="nhanMuc">Kết nối</p>
     <h2>📬 Liên hệ mình qua</h2>
-    <div class="glass">
-      <p style="text-align:center">Kết bạn với mình nhé💕</p>
-      <div class="lienhe"><a href="https://www.instagram.com/mei_tn7?hvrq=eHplaWxnejgyejQx">💬 instagram</a></div>
+    <div class="thuMoi">
+      <p class="cauQuote">Kết bạn với mình nhé💕</p>
+      <a class="btnChinh" href="https://www.instagram.com/mei_tn7?hvrq=eHplaWxnejgyejQx" target="_blank" rel="noopener">💬 Instagram</a>
     </div>
-  </div>
+  </section>
 </main>
+
 <footer>
-  <a href="index.html">🏠 Trang chủ</a><a href="thanhvien1.html">Vương Tường</a><a href="thanhvien3.html">Minh Bảo</a>
+  <div class="chan">
+    <a class="chip" href="index.html">🏠 Trang chủ</a>
+    <a class="chip" href="thanhvien1.html">Vương Tường</a>
+    <a class="chip" href="thanhvien3.html">Minh Bảo</a>
+  </div>
   <p>© Bài thực hành Tin học 12 - Nhóm của Tường, Nguyên, Bảo 💖</p>
-<script>
-const viet=(el,text,ms,hold)=>{const c=Array.from(text);let i=0,d=1,acc=0,last=performance.now();
-  const f=now=>{acc+=Math.min(now-last,250);last=now;
-    if(acc>=ms){acc%=ms;const t=c.slice(0,i+=d).join("");if(el.textContent!==t)el.textContent=t;if(i===c.length+hold||i===0)d=-d}
-    requestAnimationFrame(f)};
-  requestAnimationFrame(f)};
-(()=>{
-  const h=document.documentElement,cl=h.classList; 
-  document.addEventListener("visibilitychange",()=>{cl.toggle("hid",document.hidden)});
-  const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("off",!e.isIntersecting)));
-  document.querySelectorAll("h1").forEach(e=>io.observe(e));
-})();
-</script>
 </footer>
+
+<button class="lenDau" aria-label="Lên đầu trang">↑</button>
 <script>
-  viet(document.getElementById("go"), "Dễ thương, cá tính và sôi động ♥", 90, 12);
-  const icon = ["🌈", "✨", "👸", "🐻", "🍀", "✈️"];
-  for (let n = 0; n < 7; n++) {
-    const s = document.createElement("span");
-    s.className = "roi";
-    s.textContent = icon[n % icon.length];
-    s.style.cssText = `left:${Math.random() * 100}%;font-size:${Math.random() * 16 + 14}px;` +
-      `animation-duration:${Math.random() * 8 + 9}s;animation-delay:-${Math.random() * 15}s`;
-    document.body.append(s);
+(function(){
+"use strict";
+var goc=document.documentElement;
+var rafCan=window.requestAnimationFrame||function(f){return setTimeout(f,16)};
+var dangRaf=false;
+function chayRaf(fn){
+  if(dangRaf)return;
+  dangRaf=true;
+  rafCan(function(){dangRaf=false;fn()});
+}
+function taoMay(tang,soLuong,nho,toc){
+  var html="";
+  for(var i=0;i<soLuong;i++){
+    var w=(nho?70:110)+Math.round(Math.random()*(nho?70:120));
+    var h=Math.round(w*.34);
+    var top=Math.round(Math.random()*72)+4;
+    var t=(toc?9:13)+Math.random()*16;
+    var d=-Math.random()*t;
+    var o=nho?.5:.78;
+    html+='<i class="may" style="width:'+w+'px;height:'+h+'px;top:'+top+'%;left:-260px;opacity:'+o+
+      ';animation:troiMay '+t.toFixed(1)+'s linear infinite;animation-delay:'+d.toFixed(1)+'s"></i>';
   }
+  tang.innerHTML=html;
+}
+taoMay(document.getElementById("mayXa"),4,true,false);
+taoMay(document.getElementById("mayGan"),3,false,true);
+var mauCanh=["#ffb3c1","#ffc6dd","#e3c8ff","#ffd9c0","#c9f0e0","#fff1b8","#d9edf9","#e8ccff"];
+function taoCanh(){
+  var tang=document.getElementById("canhTroi");
+  if(!tang)return;
+  var html="";
+  for(var i=0;i<16;i++){
+    var t=9+Math.random()*10;
+    var d=-Math.random()*t;
+    var s=10+Math.round(Math.random()*12);
+    var c=mauCanh[i%mauCanh.length];
+    var l=Math.round(Math.random()*94)+1;
+    html+='<span class="canhRoi" style="left:'+l+'vw;--t:'+t.toFixed(1)+'s;--d:'+d.toFixed(1)+'s"><i style="--s:'+s+'px;--c:'+c+'"></i></span>';
+  }
+  tang.innerHTML=html;
+}
+taoCanh();
+var icon=["🎀","🌸","💕","🎀","🌸","💕"];
+function taoEmo(){
+  var html="";
+  for(var i=0;i<icon.length;i++){
+    var t=9+Math.random()*8;
+    var d=-Math.random()*t;
+    var s=20+Math.round(Math.random()*20);
+    var l=Math.round(Math.random()*92)+2;
+    html+='<i class="emo" style="left:'+l+'vw;font-size:'+s+'px;animation-duration:'+t.toFixed(1)+'s;animation-delay:'+d.toFixed(1)+'s">'+icon[i]+"</i>";
+  }
+  return html;
+}
+var tangTroi=document.querySelector(".troi");
+if(tangTroi)tangTroi.insertAdjacentHTML("beforeend",taoEmo());
+var cacRv=[].slice.call(document.querySelectorAll(".rv"));
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(ds){
+    ds.forEach(function(d){
+      if(d.isIntersecting){d.target.classList.add("hien");io.unobserve(d.target)}
+    });
+  },{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+  cacRv.forEach(function(el){io.observe(el)});
+}else{
+  cacRv.forEach(function(el){el.classList.add("hien")});
+}
+var cacDung=[].slice.call(document.querySelectorAll(".dungOff"));
+if("IntersectionObserver" in window){
+  var ioDung=new IntersectionObserver(function(ds){
+    ds.forEach(function(d){
+      if(d.isIntersecting)d.target.classList.remove("off");
+      else d.target.classList.add("off");
+    });
+  },{rootMargin:"90px 0px"});
+  cacDung.forEach(function(el){ioDung.observe(el)});
+}
+var phanTyping=document.querySelector(".go");
+var chu=document.getElementById("go");
+var hero=document.getElementById("hero");
+if(chu&&phanTyping){
+  var vanBan=chu.getAttribute("data-text")||"";
+  var dauCach=window.Intl&&Intl.Segmenter?new Intl.Segmenter("vi",{granularity:"grapheme"}):null;
+  var cacKy=dauCach?Array.from(dauCach.segment(vanBan),function(s){return s.segment}):vanBan.split("");
+  var vi=0,choXoa=false;
+  var heroThay=false,dangChuoi=false;
+  function buoc(){
+    if(document.hidden||!heroThay){dangChuoi=false;return}
+    dangChuoi=true;
+    if(choXoa){
+      vi--;
+      chu.textContent=cacKy.slice(0,vi).join("");
+      if(vi===0){choXoa=false;setTimeout(buoc,500);return}
+      setTimeout(buoc,45);return;
+    }
+    vi++;
+    chu.textContent=cacKy.slice(0,vi).join("");
+    if(vi>=cacKy.length){choXoa=true;setTimeout(buoc,1900);return}
+    setTimeout(buoc,90);
+  }
+  function quanTyping(){
+    if(dangChuoi||document.hidden||!heroThay)return;
+    setTimeout(buoc,90);
+  }
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(ds){
+      heroThay=ds[0].isIntersecting;
+      if(heroThay)quanTyping();
+    },{threshold:.05}).observe(hero||phanTyping);
+  }else{heroThay=true;quanTyping()}
+  setTimeout(function(){heroThay=true;quanTyping()},2500);
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden)quanTyping();
+  });
+  window.addEventListener("focus",quanTyping);
+}
+var gt=document.getElementById("gtText");
+if(gt){
+  var bocKy=null;
+  if(window.Intl&&Intl.Segmenter)bocKy=new Intl.Segmenter("vi",{granularity:"grapheme"});
+  (function boc(node){
+    var ds=[].slice.call(node.childNodes);
+    ds.forEach(function(n){
+      if(n.nodeType===3){
+        var txt=n.nodeValue;
+        var ks=bocKy?Array.from(bocKy.segment(txt),function(s){return s.segment}):Array.from(txt);
+        var frag=document.createDocumentFragment();
+        ks.forEach(function(c){
+          var sp=document.createElement("span");
+          sp.className="ky an";
+          sp.textContent=c;
+          frag.appendChild(sp);
+        });
+        node.replaceChild(frag,n);
+      }else if(n.nodeType===1){boc(n)}
+    });
+  })(gt);
+  var kyGt=[].slice.call(gt.querySelectorAll(".ky"));
+  var vt=0,daBat=false;
+  function hienKy(){
+    if(vt>=kyGt.length)return;
+    if(document.hidden){setTimeout(hienKy,300);return}
+    kyGt[vt].classList.remove("an");
+    vt++;
+    setTimeout(hienKy,55);
+  }
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(ds,io){
+      if(ds[0].isIntersecting&&!daBat){daBat=true;io.disconnect();setTimeout(hienKy,500)}
+    },{threshold:.2}).observe(gt);
+  }else{
+    daBat=true;hienKy();
+  }
+  setTimeout(function(){if(!daBat){daBat=true;hienKy()}},6000);
+}
+var nutLen=document.querySelector(".lenDau");
+function xuLyCuon(){
+  chayRaf(function(){
+    var ky=window.scrollY||0;
+    goc.style.setProperty("--ky",ky.toFixed(1));
+    if(nutLen){
+      if(ky>620)nutLen.classList.add("bat");
+      else nutLen.classList.remove("bat");
+    }
+  });
+}
+window.addEventListener("scroll",xuLyCuon,{passive:true});
+xuLyCuon();
+if(nutLen)nutLen.addEventListener("click",function(){
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+var coTay=true;
+try{coTay=window.matchMedia("(hover:hover) and (pointer:fine)").matches}catch(e){}
+if(coTay){
+  var canh=document.getElementById("canh");
+  var sanh=document.getElementById("sanhCanh");
+  if(canh&&sanh){
+    sanh.addEventListener("mousemove",function(e){
+      chayRaf(function(){
+        var r=sanh.getBoundingClientRect();
+        var x=(e.clientX-r.left)/r.width-.5;
+        var y=(e.clientY-r.top)/r.height-.5;
+        canh.style.setProperty("--ry",(x*10).toFixed(2)+"deg");
+        canh.style.setProperty("--rx",(-y*10).toFixed(2)+"deg");
+      });
+    });
+    sanh.addEventListener("mouseleave",function(){
+      canh.style.setProperty("--ry","0deg");
+      canh.style.setProperty("--rx","0deg");
+    });
+  }
+  var the=document.getElementById("the");
+  if(the){
+    the.addEventListener("mousemove",function(e){
+      chayRaf(function(){
+        var r=the.getBoundingClientRect();
+        var x=(e.clientX-r.left)/r.width-.5;
+        var y=(e.clientY-r.top)/r.height-.5;
+        the.style.setProperty("--ry",(x*8).toFixed(2)+"deg");
+        the.style.setProperty("--rx",(-y*8).toFixed(2)+"deg");
+      });
+    });
+    the.addEventListener("mouseleave",function(){
+      the.style.setProperty("--ry","0deg");
+      the.style.setProperty("--rx","0deg");
+    });
+  }
+}
+document.addEventListener("visibilitychange",function(){
+  goc.classList.toggle("hid",document.hidden);
+});
+})();
 </script>
 </body>
 </html>
