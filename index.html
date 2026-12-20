@@ -10,32 +10,41 @@
 <link rel="preload" as="image" href="bautroi101.jpg" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--c1:#7ff0ff;--c2:#ffd75e;--c3:#ff9ccf;--thuphong:.8}
+:root{--c1:#7ff0ff;--c2:#ffd75e;--c3:#ff9ccf;--thuphong:1}
 *{box-sizing:border-box}
 html{scrollbar-gutter:stable}
 .khoa,.khoa body{overflow:hidden;overscroll-behavior:none}
 body{margin:0;min-height:100vh;color:#fff;font-family:'Be Vietnam Pro',Arial,sans-serif;overflow-x:hidden}
-body::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-2;
+body::before{content:"";position:fixed;inset:0;z-index:-2;transform:translateZ(0);
   background:linear-gradient(rgba(20,25,50,.45),rgba(20,25,50,.68)),url('bautroi101.jpg') center/cover,
              linear-gradient(160deg,#3a4a78,#b4789a 55%,#f0b79a)}
-.aurora{position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;overflow:hidden;pointer-events:none}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:44px 44px;-webkit-mask-image:radial-gradient(circle at 50% 40%,#000 35%,transparent 85%);mask-image:radial-gradient(circle at 50% 40%,#000 35%,transparent 85%)}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
 .aurora span{position:absolute;width:70vmax;height:70vmax;border-radius:50%;will-change:transform}
 .aurora span:nth-child(1){top:-30vmax;left:-20vmax;background:radial-gradient(circle,rgba(127,240,255,.32),transparent 65%);animation:troi1 18s ease-in-out infinite alternate}
 .aurora span:nth-child(2){bottom:-35vmax;right:-25vmax;background:radial-gradient(circle,rgba(255,156,207,.3),transparent 65%);animation:troi2 22s ease-in-out infinite alternate}
 .aurora span:nth-child(3){top:30%;left:35%;width:45vmax;height:45vmax;background:radial-gradient(circle,rgba(255,215,94,.18),transparent 65%);animation:troi1 26s ease-in-out infinite alternate-reverse}
 main,footer{position:relative;z-index:1}
 header,.tag,.pills b,.cuon{border-radius:999px}
-header{position:sticky;top:12px;z-index:5;margin:12px 4vw 0;padding:12px 28px;
-  background:rgba(255,255,255,.18);
+header{position:sticky;top:8px;z-index:5;display:flex;align-items:center;gap:14px;margin:12px 4vw 0;padding:12px 28px;will-change:transform;cursor:pointer;
+  background:rgba(14,18,38,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   border:1.5px solid rgba(255,255,255,.55);box-shadow:0 8px 28px rgba(0,0,0,.2)}
-.chay{overflow:hidden;white-space:nowrap;font-weight:700}
-.chay span{display:inline-block;padding-left:100%;animation:chay 14s linear 6.9s infinite}
-.chay:hover span{animation-play-state:paused}
-.hero{position:relative;min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 5vw 60px;text-align:center}
+.chay{flex:1 1 auto;width:100%;min-width:0;overflow:hidden;white-space:nowrap;font-weight:700;container-type:inline-size}
+.chay span{display:inline-block;will-change:transform;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);
+    animation:chayQuaLai 22s ease-in-out infinite alternate}
+  background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:chayQuaLai 22s ease-in-out infinite alternate,flow2 10s linear infinite}
+.veDau{flex:0 0 auto;white-space:nowrap;padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:700;color:#fff;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);pointer-events:none;transition:opacity .3s,transform .3s}
+html.khoa .veDau{display:none}
+html:not(.khoa) .veDau{display:inline-flex;align-items:center}
+.hero{position:relative;min-height:calc(100svh - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 5vw 60px;text-align:center}
 .tag{display:inline-block;padding:7px 18px;margin-bottom:90px;font-size:.9rem;font-weight:600;letter-spacing:.5px;
   background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4)}
 #manMo h1,.hero h1{margin:0;font-weight:800;-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero h1{font-size:6.4rem;font-size:clamp(3.2rem,12vw,7.5rem);line-height:1.05;letter-spacing:-2px;
+.hero h1{font-size:clamp(3.2rem,12vw,7.5rem);line-height:1.05;letter-spacing:-2px;
   background-image:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c1));background-size:300%;animation:flow 6s linear 7s infinite}
 .hero p{margin:14px 0 0;font-size:1.25rem}
 #go{padding-right:4px;border-right:2px solid var(--c2)}
@@ -44,21 +53,22 @@ header{position:sticky;top:12px;z-index:5;margin:12px 4vw 0;padding:12px 28px;
   background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.3)}
 .cuon{display:inline-block;margin-top:44px;padding:13px 30px;color:#1c2540;font-weight:800;text-decoration:none;
   background:linear-gradient(90deg,var(--c1),var(--c2));box-shadow:0 0 28px rgba(127,240,255,.55);
-  animation:nhay 1.8s ease-in-out infinite;transition:box-shadow .3s}
+  will-change:transform;animation:nhay 1.8s ease-in-out infinite;transition:box-shadow .3s}
 .cuon:hover{box-shadow:0 0 40px rgba(255,215,94,.8)}
-section{max-width:1240px;margin:0 auto;padding:60px 5vw 70px;zoom:var(--thuphong)}
-footer{padding:30px 5vw 60px;text-align:center;font-style:italic;line-height:1.8}
+section{max-width:1360px;margin:0 auto;padding:52px 4vw 60px;zoom:var(--thuphong)}
+footer{max-width:min(760px,92vw);margin:0 auto 42px;padding:18px 28px;border-radius:24px;text-align:center;font-style:italic;line-height:1.8;
+  background:rgba(14,18,38,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2)}
 .tuyet{position:fixed;top:-10px;z-index:0;border-radius:50%;background:#fff;opacity:.8;pointer-events:none;will-change:transform;animation:roi linear infinite}
-#manMo{position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;display:grid;place-items:center;text-align:center;will-change:transform;
+#manMo{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;will-change:transform;
   background:linear-gradient(160deg,#1c2540,#4a3a78 55%,#b4789a);animation:keoLen .9s ease-in 1s forwards}
-#manMo h1{font-size:4.4rem;font-size:clamp(2.8rem,10vw,5.5rem);
+#manMo h1{font-size:clamp(2.8rem,10vw,5.5rem);
   background-image:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));animation:phongChu 1s ease-out both}
 #manMo p{margin:8px 0 0;font-size:1.1rem;animation:phongChu 1s ease-out .4s both}
 .thanh{width:min(260px,70vw);height:6px;margin:26px auto 0;border-radius:6px;overflow:hidden;background:rgba(255,255,255,.25)}
-.thanh div{width:100%;height:100%;background:var(--c1);transform:scaleX(0);transform-origin:left;animation:chayDay 1s ease-in-out .5s forwards}
+.thanh div{width:100%;height:100%;background:var(--c1);transform:scaleX(0);transform-origin:left;will-change:transform;animation:chayDay 1s ease-in-out .5s forwards}
 .js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease-out,transform .8s ease-out;transition-delay:calc(var(--i,0) * .15s)}
 .js .rv.in{opacity:1;transform:none}
-.ufo{position:fixed;left:0;top:0;z-index:9;width:240px;height:140px;pointer-events:none;will-change:transform;
+.ufo{position:fixed;left:0;top:0;z-index:9;width:240px;height:140px;pointer-events:none;will-change:transform;contain:layout style;
   transform-origin:120px 56px;transform:translate(-9999px,0)}
 .ufo svg{position:relative;display:block;overflow:visible}
 .quang{position:absolute;left:-60px;top:6px;width:360px;height:150px;border-radius:50%;
@@ -68,7 +78,7 @@ footer{padding:30px 5vw 60px;text-align:center;font-style:italic;line-height:1.8
   -webkit-clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);
   background:linear-gradient(rgba(200,255,255,.8),rgba(127,240,255,.32) 45%,rgba(127,240,255,0));
   animation:chum .45s ease-in-out infinite alternate}
-.nhan{position:absolute;left:-60px;top:20px;width:120px;height:28px;border:2px solid rgba(200,255,255,.9);border-radius:50%;
+.nhan{position:absolute;left:-60px;top:20px;width:120px;height:28px;border:2px solid rgba(200,255,255,.9);border-radius:50%;will-change:transform,opacity;
   animation:nhan 1.2s linear infinite}
 .nhan:nth-child(3){animation-delay:-.4s}
 .nhan:nth-child(4){animation-delay:-.8s}
@@ -78,18 +88,16 @@ footer{padding:30px 5vw 60px;text-align:center;font-style:italic;line-height:1.8
 .den circle:nth-child(3n+2){--k:var(--c2)}
 .den circle:nth-child(3n){--k:var(--c3)}
 .pin{animation:pin 1.1s ease-in-out infinite alternate}
-/* Đĩa bay còn đứng ngoài màn hình: tạm dừng mọi anim con (đèn chớp, sóng hút) cho đỡ tốn GPU */
 .ufo:not(.diBay) *{animation-play-state:paused!important}
-/* Lửa + khói chỉ chạy khi đĩa bay trúng đạn bén lửa, trước đó tắt hẳn */
-.ufo:not(.chay) .lua i,.ufo:not(.chay) .khoi i{animation:none}
-.ufo.chay .quang{background:radial-gradient(130px 95px at 50% 50%,rgba(255,165,65,.42),rgba(255,120,45,.16) 48%,rgba(255,120,45,0) 76%)}
-.ufo.chay .den circle{animation:none;opacity:.4}
-.glowLua{position:absolute;top:-26%;right:-26%;bottom:-26%;left:-26%;border-radius:50%;opacity:0;pointer-events:none;
+.ufo:not(.bocChay) .lua i,.ufo:not(.bocChay) .khoi i{animation:none}
+.ufo.bocChay .quang{background:radial-gradient(130px 95px at 50% 50%,rgba(255,165,65,.42),rgba(255,120,45,.16) 48%,rgba(255,120,45,0) 76%)}
+.ufo.bocChay .den circle{animation:none;opacity:.4}
+.glowLua{position:absolute;inset:-26%;border-radius:50%;opacity:0;pointer-events:none;
   background:radial-gradient(circle closest-side,rgba(255,150,50,.5),rgba(255,90,30,.22) 55%,rgba(255,90,30,0) 92%)}
-.ufo.chay .glowLua{opacity:1}
-.lua{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .25s}
-.ufo.chay .lua{opacity:1}
-.lua i{position:absolute;transform-origin:50% 100%;border-radius:50% 50% 44% 44%/68% 68% 32% 32%;
+.ufo.bocChay .glowLua{opacity:1}
+.lua{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .25s}
+.ufo.bocChay .lua{opacity:1}
+.lua i{position:absolute;transform-origin:50% 100%;border-radius:50% 50% 44% 44%/68% 68% 32% 32%;will-change:transform,opacity;
   background:radial-gradient(circle at 50% 80%,rgba(255,250,214,.95),#ffd75e 30%,#ff9a3c 55%,rgba(226,66,30,.85) 72%,rgba(150,28,14,0) 88%);
   animation:lua .22s ease-in-out infinite alternate}
 .lua i::after{content:"";position:absolute;left:26%;top:46%;width:48%;height:50%;border-radius:inherit;
@@ -103,9 +111,9 @@ footer{padding:30px 5vw 60px;text-align:center;font-style:italic;line-height:1.8
 .lua i:nth-child(7){left:88px;top:42px;width:22px;height:32px;animation-duration:.21s;animation-delay:-.13s}
 .lua i:nth-child(8){left:148px;top:10px;width:22px;height:32px;animation-duration:.18s;animation-delay:-.02s}
 .lua i:nth-child(9){left:62px;top:8px;width:20px;height:28px;animation-duration:.23s;animation-delay:-.08s}
-.khoi{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .5s .15s}
-.ufo.chay .khoi{opacity:1}
-.khoi i{position:absolute;border-radius:50%;
+.khoi{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s .15s}
+.ufo.bocChay .khoi{opacity:1}
+.khoi i{position:absolute;border-radius:50%;will-change:transform,opacity;
   background:radial-gradient(circle,rgba(88,86,100,.52),rgba(58,56,70,.3) 55%,transparent 74%);animation:khoiBay 1.7s linear infinite}
 .khoi i:nth-child(1){left:96px;top:24px;width:46px;height:46px}
 .khoi i:nth-child(2){left:134px;top:18px;width:38px;height:38px;animation-delay:-.45s}
@@ -115,11 +123,11 @@ footer{padding:30px 5vw 60px;text-align:center;font-style:italic;line-height:1.8
 .beam{position:fixed;left:0;top:0;z-index:10;height:18px;border-radius:10px;transform-origin:0 50%;pointer-events:none;will-change:transform,opacity;
   background:linear-gradient(180deg,rgba(127,240,255,.15),rgba(205,250,255,.85) 26%,#fff 50%,rgba(205,250,255,.85) 74%,rgba(127,240,255,.15)),
              linear-gradient(90deg,rgba(127,240,255,.95),#c9f6ff 45%,#fff 70%,rgba(255,255,255,.03));
-  box-shadow:0 0 20px 7px rgba(127,240,255,.9),0 0 70px 28px rgba(127,240,255,.35),0 0 150px 70px rgba(127,240,255,.16)}
+  box-shadow:0 0 18px 5px rgba(127,240,255,.85),0 0 44px 16px rgba(127,240,255,.3)}
 .no{position:fixed;left:0;top:0;z-index:11;pointer-events:none;will-change:transform,opacity}
 .sang{width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;
   background:radial-gradient(circle,#fff,#fff2c4 22%,#ffcf6e 42%,rgba(255,118,48,.85) 58%,transparent 74%)}
-.song{width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:3px solid rgba(255,235,185,.95);box-shadow:0 0 26px rgba(255,200,110,.9)}
+.song{width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:3px solid rgba(255,235,185,.95);box-shadow:0 0 22px rgba(255,200,110,.85)}
 .song2{width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:6px solid rgba(255,170,95,.55)}
 .bong{border-radius:50%;
   background:radial-gradient(circle at 50% 42%,#fffdf0,#ffe793 20%,#ffab4a 40%,#f2683c 56%,#b23a24 67%,rgba(88,18,10,0) 78%)}
@@ -129,20 +137,18 @@ footer{padding:30px 5vw 60px;text-align:center;font-style:italic;line-height:1.8
   background:radial-gradient(circle,rgba(98,95,110,.55),rgba(64,62,78,.32) 52%,transparent 74%)}
 .teNho{width:9px;height:9px;margin:-5px 0 0 -5px;border-radius:50%;box-shadow:0 0 10px 2px rgba(255,200,120,.6)}
 .songDat{width:440px;height:130px;margin:-65px 0 0 -220px;border-radius:50%;border:4px solid rgba(255,205,130,.8);
-  box-shadow:0 0 34px 10px rgba(255,160,70,.45),inset 0 0 40px 12px rgba(255,170,80,.5)}
-.loa{position:fixed;left:0;top:0;z-index:12;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,#fff,#ffe9a8 30%,rgba(255,190,90,.55) 58%,transparent 74%);box-shadow:0 0 24px 9px rgba(255,215,130,.8)}
+  box-shadow:0 0 28px 8px rgba(255,160,70,.42),inset 0 0 32px 10px rgba(255,170,80,.45)}
+.loa{position:fixed;left:0;top:0;z-index:12;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;will-change:transform,opacity;
+  background:radial-gradient(circle,#fff,#ffe9a8 30%,rgba(255,190,90,.55) 58%,transparent 74%);box-shadow:0 0 20px 7px rgba(255,215,130,.75)}
 .loa::before,.loa::after{content:"";position:absolute;left:50%;top:50%;border-radius:3px;background:linear-gradient(90deg,transparent,#fff,transparent)}
 .loa::before{width:64px;height:4px;margin:-2px 0 0 -32px}
 .loa::after{width:4px;height:64px;margin:-32px 0 0 -2px}
-.luoi{position:fixed;top:0;right:0;bottom:0;left:0;z-index:11;pointer-events:none;opacity:0;background:rgba(255,190,110,.3)}
-.noDat{position:fixed;left:0;right:0;bottom:0;height:46vh;z-index:11;pointer-events:none;opacity:0;
+.luoi{position:fixed;inset:0;z-index:11;pointer-events:none;opacity:0;will-change:opacity;background:rgba(255,190,110,.3)}
+.noDat{position:fixed;left:0;right:0;bottom:0;height:46vh;z-index:11;pointer-events:none;opacity:0;will-change:opacity;
   background:radial-gradient(60% 100% at 50% 100%,rgba(255,205,115,.95),rgba(255,110,40,.4) 45%,transparent 78%)}
 .menh{position:fixed;left:0;top:0;z-index:10;width:11px;height:11px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;will-change:transform,opacity;
   background:radial-gradient(circle,#fff6c8,#ffb347 45%,rgba(255,80,20,0) 78%)}
-.rung{animation:rung .5s linear}
-.rungTo{animation:rungTo .8s linear}
-.alien{position:absolute;left:0;top:0;z-index:4;width:84px;height:84px;pointer-events:none;will-change:transform}
+.alien{position:absolute;left:0;top:0;z-index:4;width:84px;height:84px;pointer-events:none;will-change:transform;contain:layout style}
 .alien svg{display:block;width:100%;height:100%;overflow:visible;transform:scaleX(var(--f,1));transition:transform .3s}
 .alien .chan1,.alien .chan2,.alien .tayLung,.alien .than{animation:aBuoc .55s ease-in-out infinite alternate paused}
 .alien .chan2,.alien .tayLung{animation-direction:alternate-reverse}
@@ -156,10 +162,10 @@ footer{padding:30px 5vw 60px;text-align:center;font-style:italic;line-height:1.8
 .laser{position:absolute;left:0;top:-5px;z-index:5;width:96px;height:10px;border-radius:8px;pointer-events:none;transform-origin:0 50%;will-change:transform;
   background:linear-gradient(180deg,rgba(127,240,255,.1),rgba(210,250,255,.85) 28%,#fff 50%,rgba(210,250,255,.85) 72%,rgba(127,240,255,.1)),
              linear-gradient(90deg,transparent,var(--c1) 42%,#fff);
-  box-shadow:0 0 16px 4px rgba(127,240,255,.85),0 0 48px 16px rgba(127,240,255,.3)}
+  box-shadow:0 0 14px 3px rgba(127,240,255,.8),0 0 32px 10px rgba(127,240,255,.26)}
 @keyframes flow{to{background-position:300% 0}}
 @keyframes nhay{50%{transform:translateY(8px)}}
-@keyframes chay{to{transform:translateX(-100%)}}
+@keyframes chayQuaLai{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(100cqw - 100%),0,0)}}
 @keyframes troi1{to{transform:translate(18vmax,12vmax) scale(1.15)}}
 @keyframes troi2{to{transform:translate(-16vmax,-14vmax) scale(1.1)}}
 @keyframes roi{50%{transform:translate(25px,50vh)}to{transform:translate(-10px,105vh)}}
@@ -172,95 +178,112 @@ footer{padding:30px 5vw 60px;text-align:center;font-style:italic;line-height:1.8
 @keyframes pin{from{opacity:.55}}
 @keyframes lua{from{transform:scaleY(.72) scaleX(1.08);opacity:.8}to{transform:scaleY(1.28) scaleX(.92);opacity:1}}
 @keyframes khoiBay{from{transform:translate(0,0) scale(.5);opacity:.75}60%{opacity:.5}to{transform:translate(-30px,-120px) scale(1.7);opacity:0}}
-@keyframes rung{10%{transform:translate(-5px,3px)}25%{transform:translate(5px,-4px)}40%{transform:translate(-4px,3px)}55%{transform:translate(4px,-2px)}70%{transform:translate(-3px,2px)}85%{transform:translate(2px,-1px)}}
-@keyframes rungTo{8%{transform:translate(-11px,7px)}20%{transform:translate(9px,-8px)}34%{transform:translate(-8px,6px)}48%{transform:translate(7px,-5px)}62%{transform:translate(-5px,4px)}76%{transform:translate(4px,-3px)}90%{transform:translate(-2px,2px)}}
 @keyframes aBuoc{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
 @keyframes aTay{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
 @keyframes aNhun{to{transform:translateY(-2px)}}
-h2{margin:0 0 56px;text-align:center;font-size:2.3rem;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+h2{margin:0 0 40px;text-align:center;font-size:2.3rem;text-shadow:0 2px 8px rgba(0,0,0,.4)}
 h2::after{content:"";display:block;width:76px;height:4px;margin:14px auto 0;border-radius:4px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .t1{--a1:#4fc3ff;--a2:#8b6bff}
 .t2{--a1:#ff7ec3;--a2:#ffb86b}
 .t3{--a1:#46e6a0;--a2:#2dd4ff}
-.tv{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"list stage";gap:clamp(28px,5vw,72px);align-items:stretch}
+.tv{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"list stage";gap:clamp(28px,5vw,72px);align-items:stretch;
+  padding:clamp(24px,4vw,48px);border-radius:36px;background:rgba(14,18,38,.32);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.2);box-shadow:0 24px 60px rgba(0,0,0,.28)}
 .stagew{grid-area:stage;position:relative;min-height:520px}
-.glow{position:absolute;top:-14px;right:-14px;bottom:-14px;left:-14px;border-radius:38px;transform:rotate(3.5deg);background:linear-gradient(135deg,var(--a1),var(--a2));opacity:0;transition:opacity .5s}
+.glow{position:absolute;inset:-14px;border-radius:38px;transform:rotate(3.5deg);background:linear-gradient(135deg,var(--a1),var(--a2));opacity:0;transition:opacity .5s}
 .glow.on{opacity:.85}
-.stage{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;border-radius:30px;background:#0b0e1c;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.ph{position:absolute;top:0;left:0;width:100%;height:100%;margin:0;transition:opacity .6s,visibility 0s .6s}
-/* Không có JS: vẫn hiện ảnh đầu tiên thay vì khung đen */
+.stage{position:absolute;inset:0;overflow:hidden;border-radius:30px;background:#0b0e1c;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.ph{position:absolute;inset:0;margin:0;transition:opacity .6s,visibility 0s .6s}
 .stage .ph:first-of-type{opacity:1;visibility:visible}
 .stage .ph:not(:first-of-type){opacity:0;visibility:hidden}
-/* Có JS: chỉ vẽ + decode ĐÚNG ảnh đang bật - máy điện thoại khỏi phải chép cả 3 ảnh cùng lúc nên hết giật khi cuộn tới */
 .js .stage .ph{opacity:0;visibility:hidden}
 .js .stage .ph.on{opacity:1;visibility:visible;transition:opacity .6s,visibility 0s 0s}
 .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--p,center 20%);transform:scale(1.035);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
 .ph.on img{transform:none}
-.ph::after{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(to top,rgba(8,10,24,.8),transparent 45%)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,10,24,.8),transparent 45%)}
 .ph figcaption{position:absolute;z-index:1;left:20px;bottom:20px;display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(10,14,30,.72);font-weight:700;font-size:.95rem}
 .ph figcaption::before{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2))}
 .chip{position:absolute;z-index:2;top:18px;left:18px;padding:7px 14px;border-radius:999px;background:rgba(10,14,30,.6);font-size:.8rem;font-weight:600}
 .list{grid-area:list;display:flex;flex-direction:column;justify-content:center}
-.row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:20px;padding:22px 0 26px;color:rgba(255,255,255,.34);text-decoration:none;border-top:1px solid rgba(255,255,255,.2);transition:color .45s}
-.js .row.rv{transition:opacity .8s ease-out,transform .8s ease-out,color .45s;transition-delay:calc(var(--i,0) * .15s),calc(var(--i,0) * .15s),0s}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:20px;padding:20px 18px 22px;color:rgba(255,255,255,.38);text-decoration:none;border-top:1px solid rgba(255,255,255,.2);border-radius:18px;transition:color .45s,background .45s}
+.js .row.rv{transition:opacity .8s ease-out,transform .8s ease-out,color .45s,background .45s;transition-delay:calc(var(--i,0) * .15s),calc(var(--i,0) * .15s),0s,0s}
 .row:last-child{border-bottom:1px solid rgba(255,255,255,.2)}
-.row.on{color:#fff}
+.row.on{color:#fff;background:rgba(255,255,255,.07)}
 .row:focus-visible{outline:2px solid var(--a1);outline-offset:4px}
-.nm{position:relative;grid-column:1;margin-top:-.1em;padding-top:.16em;font-size:4.6rem;font-size:clamp(3.2rem,7.4vw,6.4rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;white-space:nowrap}
-.nm::after{content:attr(data-t);position:absolute;inset:0;padding-top:.16em;background:linear-gradient(100deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transition:opacity .45s}
+.meta{grid-column:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px}
+.num{font-size:.78rem;font-weight:800;letter-spacing:1.2px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.72)}
+.role{font-size:.8rem;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.78)}
+.row.on .num{background:linear-gradient(135deg,var(--a1),var(--a2));color:#0b0f1f}
+.row.on .role{border-color:rgba(255,255,255,.38);color:#fff}
+.nm{position:relative;grid-column:1;margin-top:-.08em;padding-top:.14em;font-size:clamp(3rem,6.8vw,5.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;white-space:nowrap}
+.nm::after{content:attr(data-t);position:absolute;inset:0;padding-top:.14em;background:linear-gradient(100deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transition:opacity .45s}
 .row.on .nm::after{opacity:1}
 .full{grid-column:1;margin-top:6px;font-size:1.05rem;font-weight:600}
-.go{position:relative;grid-column:2;grid-row:1/3;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);transition:border-color .4s,color .4s}
+.go{position:relative;grid-column:2;grid-row:1/4;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);transition:border-color .4s,color .4s}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.bcard{padding:16px 20px;border-radius:22px;background:rgba(14,18,38,.36);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 30px rgba(0,0,0,.2);transition:transform .3s,border-color .3s}
+.bcard:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.38)}
+.bcard small{display:block;font-size:.78rem;color:rgba(255,255,255,.65);margin-bottom:5px}
+.bcard b{display:block;font-size:.98rem;font-weight:700;line-height:1.35}
 .go::before{content:"";position:absolute;inset:-1.5px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));opacity:0;transition:opacity .4s}
 .go svg{position:relative;width:22px;height:22px;transition:transform .4s}
 .row.on .go{border-color:transparent;color:#0b0f1f}
 .row.on .go::before{opacity:1}
 .row.on:hover .go svg{transform:translate(3px,-3px)}
-.line{position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,var(--a1),var(--a2));transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.line{position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,var(--a1),var(--a2));transform:scaleX(0);transform-origin:left;will-change:transform;transition:transform .5s}
 .tv:not(.manual) .row.on .line{animation:fill 4.2s linear forwards}
 .tv.manual .row.on .line{transform:none}
 @keyframes fill{to{transform:scaleX(1)}}
-/* ===== Điện thoại / máy tính bảng ===== */
 @media(max-width:899px){
   :root{--thuphong:1}
-  /* Co nhỏ các vầng sáng nền trên điện thoại: GPU ghép hình nhẹ hơn nhiều khi cuộn */
   .aurora span{width:48vmax;height:48vmax}
   .aurora span:nth-child(2){width:52vmax;height:52vmax}
   .aurora span:nth-child(3){width:34vmax;height:34vmax}
-  .tv{grid-template-columns:1fr;grid-template-areas:"stage" "list";gap:30px}
-  /* min-height giữ cho khung ảnh KHÔNG bao giờ bị co cụm về 0px trên máy cũ */
-  .stagew{min-height:70vw;aspect-ratio:4/3.6}
-  .nm{font-size:3rem;font-size:clamp(2.8rem,15vw,4.2rem)}
-  .row{padding:16px 0 20px}
+  .tv{grid-template-columns:1fr;grid-template-areas:"stage" "list";gap:26px;padding:20px;border-radius:28px}
+  .stagew{min-height:72vw;aspect-ratio:4/3.6}
+  .nm{font-size:clamp(2.6rem,13vw,4rem)}
+  .row{padding:14px 12px 18px}
   .go{width:46px;height:46px}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 }
-/* ===== Điện thoại màn hình nhỏ ===== */
 @media(max-width:520px){
-  header{margin:10px 3vw 0;padding:10px 14px}
-  .chay{font-size:.88rem}
+  header{margin:10px 3vw 0;padding:10px 14px;gap:8px}
+  .chay{font-size:.86rem}
+  .veDau{font-size:.7rem;padding:4px 9px}
   .hero{padding:28px 6vw 46px}
   .tag{margin-bottom:60px;padding:6px 14px;font-size:.82rem}
   .hero p{font-size:1.05rem}
   .pills{gap:8px}
   .pills b{padding:8px 13px;font-size:.83rem}
   .cuon{padding:12px 24px;font-size:.95rem}
-  section{padding:46px 6vw 54px}
-  h2{font-size:1.65rem;margin-bottom:36px}
+  section{padding:42px 4vw 48px}
+  h2{font-size:1.65rem;margin-bottom:24px}
+  .tv{padding:16px;border-radius:24px;gap:22px}
   .chip{font-size:.72rem;padding:6px 11px}
   .ph figcaption{left:12px;bottom:12px;padding:8px 13px;font-size:.85rem}
-  .full{font-size:.95rem}
-  footer{padding:24px 5vw 46px;font-size:.9rem}
+  .full{font-size:.92rem}
+  .num,.role{font-size:.72rem;padding:2px 8px}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+  .bcard{padding:12px 14px;border-radius:18px}
+  .bcard small{font-size:.72rem}
+  .bcard b{font-size:.86rem}
+  footer{padding:14px 18px;font-size:.9rem}
 }
-/* ===== Điện thoại xoay ngang, màn hình thấp ===== */
 @media(max-height:560px) and (orientation:landscape){
   .tag{margin-bottom:34px}
 }
-@media(prefers-reduced-motion:reduce){.tv .row.on .line{animation:none;transform:none}.ph img{transition:none}.aurora span,.tuyet,.chay span{animation:none}}
+@media(prefers-reduced-motion:reduce){
+  #manMo,#manMo h1,#manMo p,.thanh div{animation:none!important}
+  #manMo{display:none}
+  .tv .row.on .line{animation:none;transform:none}
+  .ph img{transition:none}
+  .aurora span,.tuyet,.cuon,.hero h1{animation:none}
+}
 .hid *,.hid *::before,.hid *::after{animation-play-state:paused!important}
 h1.off{animation-play-state:paused}
-/* Đang tự cuộn (vừa bấm "Khám phá"): tạm ngừng mọi hiệu ứng trang trí để cuộn mượt, hết lag đơ */
-html.dang .aurora span,html.dang .tuyet,html.dang .chay span,html.dang .hero h1{animation-play-state:paused}
+html.dang .aurora span,html.dang .tuyet,html.dang .hero h1{animation-play-state:paused}
 html.dang .alien g{animation-play-state:paused!important}
 </style>
 </head>
@@ -313,6 +336,7 @@ html.dang .alien g{animation-play-state:paused!important}
 </div>
 <header>
   <div class="chay"><span>⭐ Trường THPT Sơn Mỹ ⭐</span></div>
+  <span class="veDau" aria-hidden="true">⬆ Đầu trang</span>
 </header>
 <main>
   <div class="hero rv">
@@ -386,6 +410,7 @@ html.dang .alien g{animation-play-state:paused!important}
       <nav class="list" aria-label="Thành viên">
         <a class="row t1 rv" data-k="0" href="thanhvien1.html" style="--i:0">
           <i class="line"></i>
+          <div class="meta"><span class="num">01</span></div>
           <span class="nm" data-t="Tường">Tường</span>
           <span class="full">Trần Đức Vương Tường</span>
           <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
@@ -393,6 +418,7 @@ html.dang .alien g{animation-play-state:paused!important}
         </a>
         <a class="row t2 rv" data-k="1" href="thanhvien2.html" style="--i:1">
           <i class="line"></i>
+          <div class="meta"><span class="num">02</span></div>
           <span class="nm" data-t="Nguyên">Nguyên</span>
           <span class="full">Phạm Thị Trang Nguyên</span>
           <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
@@ -400,12 +426,19 @@ html.dang .alien g{animation-play-state:paused!important}
         </a>
         <a class="row t3 rv" data-k="2" href="thanhvien3.html" style="--i:2">
           <i class="line"></i>
+          <div class="meta"><span class="num">03</span></div>
           <span class="nm" data-t="Bảo">Bảo</span>
           <span class="full">Nguyễn Thái Minh Bảo</span>
           <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
           <span class="sr">Xem trang cá nhân</span>
         </a>
       </nav>
+    </div>
+    <div class="bento rv">
+      <div class="bcard"><small>Công nghệ</small><b>🧩 HTML5 · CSS3 · JS</b></div>
+      <div class="bcard"><small>Tối ưu</small><b>⚡ Hiệu ứng 120fps</b></div>
+      <div class="bcard"><small>Môn học</small><b>🎓 Tin học 12 · 12C6</b></div>
+      <div class="bcard"><small>Đơn vị</small><b>🏫 THPT Sơn Mỹ</b></div>
     </div>
   </section>
 </main>
@@ -414,33 +447,43 @@ html.dang .alien g{animation-play-state:paused!important}
   © Bài thực hành Tin học 12 - Nhóm của Tường, Nguyên, Bảo
 </footer>
 <script>
-/* Gõ chữ chạy lại nhiều lần cho dòng "Chủ đề về thiết kế web" -
-   dùng nhịp 110ms (setTimeout) thay vì rAF 60fps, và tự nghỉ khi hero khuất màn hình,
-   tab ẩn hay đang tự cuộn -> không còn vòng lặp gõ chữ đánh cắp CPU lúc lướt */
-const viet=(el,text,ms,hold)=>{const c=Array.from(text);let i=0,d=1;
-  const f=()=>{setTimeout(f,ms);
-    if(document.hidden||!heroNhin||dang)return;
-    const t=c.slice(0,i+=d).join("");if(el.textContent!==t)el.textContent=t;
-    if(i===c.length+hold||i===0)d=-d};
-  setTimeout(f,ms)};
-(()=>{
-  const h=document.documentElement,cl=h.classList;
-  document.addEventListener("visibilitychange",()=>{cl.toggle("hid",document.hidden)});
-  const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("off",!e.isIntersecting)));
-  document.querySelectorAll("h1").forEach(e=>io.observe(e));
-})();
+const $ = (s) => document.querySelector(s);
+const root = document.documentElement;
+const rnd = Math.random;
+const mayTay = matchMedia("(pointer:coarse)").matches;
+const giamChuyenDong = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let heroNhin = true, dang = false, luot = 0, tiepTucAlien = null;
 
-const $ = (s) => document.querySelector(s), root = document.documentElement, rnd = Math.random, T0 = performance.now();
-const mayTay = matchMedia("(pointer:coarse)").matches; /* điện thoại / màn cảm ứng */
-let heroNhin = true, dang = false, luot = 0;            /* hero còn trong màn hình không; đang tự cuộn không */
-new IntersectionObserver((es) => { heroNhin = es[0].isIntersecting; }, { threshold: 0 }).observe($(".hero"));
 history.scrollRestoration = "manual";
 scrollTo({ top: 0, behavior: "instant" });
 
-/* Ảnh dự phòng: nếu máy nào thiếu file ảnh (vuongtuong1.jpg...) thì tự đổi sang
-   ảnh đại diện vẽ sẵn để MỌI THIẾT BỊ đều nhìn thấy ảnh thay vì ô đen */
+(() => {
+  const ioH1 = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("off", !e.isIntersecting)));
+  document.querySelectorAll("h1").forEach((e) => ioH1.observe(e));
+  new IntersectionObserver((es) => {
+    heroNhin = es[0].isIntersecting;
+    if (heroNhin && tiepTucAlien) tiepTucAlien();
+  }, { threshold: 0 }).observe($(".hero"));
+})();
+
+const viet = (el, text, ms, hold) => {
+  const c = Array.from(text);
+  let i = 0, d = 1, cho = 0;
+  const f = () => {
+    setTimeout(f, ms);
+    if (document.hidden || !heroNhin || dang) return;
+    if (cho > 0) { cho--; return; }
+    i += d;
+    const t = c.slice(0, i).join("");
+    if (el.textContent !== t) el.textContent = t;
+    if (i >= c.length) { d = -1; cho = hold; }
+    else if (i <= 0) { d = 1; }
+  };
+  setTimeout(f, ms);
+};
+
 const duPhong = (i) => {
-  const M = [["#4fc3ff","#8b6bff"],["#ff7ec3","#ffb86b"],["#46e6a0","#2dd4ff"]][i] || ["#4fc3ff","#8b6bff"];
+  const M = [["#4fc3ff", "#8b6bff"], ["#ff7ec3", "#ffb86b"], ["#46e6a0", "#2dd4ff"]][i] || ["#4fc3ff", "#8b6bff"];
   const s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${M[0]}"/><stop offset="1" stop-color="${M[1]}"/></linearGradient></defs><rect width="640" height="560" fill="url(#g)"/><g fill="rgba(255,255,255,.92)"><circle cx="320" cy="200" r="90"/><path d="M320 318c-106 0-182 63-182 154v88h364v-88c0-91-76-154-182-154z"/></g><circle cx="560" cy="92" r="26" fill="rgba(255,255,255,.25)"/><circle cx="86" cy="140" r="16" fill="rgba(255,255,255,.2)"/><circle cx="150" cy="58" r="10" fill="rgba(255,255,255,.25)"/></svg>`;
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s);
 };
@@ -450,17 +493,20 @@ document.querySelectorAll(".ph img").forEach((im) => {
   if (im.complete && im.naturalWidth === 0) thay();
   else im.addEventListener("error", thay, { once: true });
 });
-/* Khi máy rảnh (đang xem màn chờ UFO bay), giải nén sẵn ảnh đang bật
-   -> tới lúc cuộn xuống khung "Khám phá" không bị khựng vì decode ảnh */
 addEventListener("load", () => {
   const giai = () => { const im = document.querySelector(".ph.on img"); if (im && im.decode) im.decode().catch(() => {}); };
   "requestIdleCallback" in window ? requestIdleCallback(giai, { timeout: 3500 }) : setTimeout(giai, 1200);
 });
 
 const UF = { delay: 1900, dur: 5000 };
-const vtUFO = (t) => {
-  const p = Math.min(Math.max((t - UF.delay) / UF.dur, 0), 1), e = p + .6 * Math.sin(2 * Math.PI * p) / (2 * Math.PI);
-  return { x: -210 + (innerWidth + 420) * e, y: innerHeight * (.6 - .38 * Math.sin(Math.PI * e)) + 12 * Math.sin(8 * Math.PI * e) };
+const vtUFO = (t, W = innerWidth, H = innerHeight) => {
+  const p = Math.min(Math.max(t, 0), 1);
+  const e = p + .6 * Math.sin(2 * Math.PI * p) / (2 * Math.PI);
+  return {
+    x: -210 + (W + 420) * e,
+    y: H * (.6 - .38 * Math.sin(Math.PI * e)) + 12 * Math.sin(8 * Math.PI * e),
+    e
+  };
 };
 
 const tao = (cls, n, css) => {
@@ -480,116 +526,195 @@ const dap = (cls, st = "", par = document.body) => {
   e.className = cls;
   e.setAttribute("aria-hidden", "true");
   e.style.cssText = st;
-  par.append(e);
+  if (par) par.append(e);
   return e;
 };
 const phat = (e, kf, o) => e.animate(kf, o).finished.then(() => e.remove(), () => e.remove());
 
-/* Rung màn hình chỉ áp dụng cho máy chuột: máy cảm ứng rung cả trang chính là chỗ gây đơ máy */
-const rung = (cls) => mayTay ? null : [...document.querySelectorAll("main,header")].forEach((el) => {
-  el.classList.remove("rung", "rungTo");
-  void el.offsetWidth;
-  el.classList.add(cls);
-  const bot = (ev) => { if (ev.target === el) { el.classList.remove(cls); el.removeEventListener("animationend", bot); } };
-  el.addEventListener("animationend", bot);
-});
+const RUNG_KF = {
+  rung: [
+    { transform: "translate3d(0,0,0)" },
+    { transform: "translate3d(-5px,3px,0)", offset: .1 },
+    { transform: "translate3d(5px,-4px,0)", offset: .25 },
+    { transform: "translate3d(-4px,3px,0)", offset: .4 },
+    { transform: "translate3d(4px,-2px,0)", offset: .55 },
+    { transform: "translate3d(-3px,2px,0)", offset: .7 },
+    { transform: "translate3d(2px,-1px,0)", offset: .85 },
+    { transform: "translate3d(0,0,0)" }
+  ],
+  rungTo: [
+    { transform: "translate3d(0,0,0)" },
+    { transform: "translate3d(-11px,7px,0)", offset: .08 },
+    { transform: "translate3d(9px,-8px,0)", offset: .2 },
+    { transform: "translate3d(-8px,6px,0)", offset: .34 },
+    { transform: "translate3d(7px,-5px,0)", offset: .48 },
+    { transform: "translate3d(-5px,4px,0)", offset: .62 },
+    { transform: "translate3d(4px,-3px,0)", offset: .76 },
+    { transform: "translate3d(-2px,2px,0)", offset: .9 },
+    { transform: "translate3d(0,0,0)" }
+  ]
+};
+const rung = (cls) => {
+  if (mayTay || giamChuyenDong) return;
+  const kf = RUNG_KF[cls], dur = cls === "rungTo" ? 800 : 500;
+  document.querySelectorAll("main,header").forEach((el) => el.animate(kf, { duration: dur, easing: "linear" }));
+};
 
+const dungCuon = () => {
+  if (!dang) return;
+  luot++;
+  dang = false;
+  root.classList.remove("dang");
+  if (heroNhin && tiepTucAlien) tiepTucAlien();
+};
 const luotDen = (y) => {
   const y0 = scrollY, dy = y - y0, t0 = performance.now(), id = ++luot;
   dang = true;
-  root.classList.add("dang"); /* tạm dừng hiệu ứng nền trong lúc tự cuộn */
+  root.classList.add("dang");
   const step = (now) => {
     if (id !== luot) return;
     const t = Math.min((now - t0) / 1200, 1);
     scrollTo({ top: y0 + dy * (t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2), behavior: "instant" });
-    if (t < 1) requestAnimationFrame(step); else { dang = false; root.classList.remove("dang"); }
+    if (t < 1) requestAnimationFrame(step);
+    else {
+      dang = false;
+      root.classList.remove("dang");
+      if (scrollY <= 2) root.classList.add("khoa");
+      if (heroNhin && tiepTucAlien) tiepTucAlien();
+    }
   };
   requestAnimationFrame(step);
 };
+
+$("header").addEventListener("click", () => { if (scrollY > 2) luotDen(0); });
 $(".cuon").addEventListener("click", (e) => {
   e.preventDefault();
   root.classList.remove("khoa");
-  luotDen($("#thanhvien").getBoundingClientRect().top + scrollY - 20);
+  luotDen($("#thanhvien").getBoundingClientRect().top + scrollY - 60);
 });
-["wheel", "touchstart", "keydown"].forEach((ev) => addEventListener(ev, () => { luot++; dang = false; root.classList.remove("dang"); }, { passive: true }));
+["wheel", "touchstart", "keydown"].forEach((ev) => addEventListener(ev, dungCuon, { passive: true }));
 addEventListener("scroll", () => { if (!dang && scrollY <= 2) root.classList.add("khoa"); }, { passive: true });
-addEventListener("animationend", (e) => { if (e.target.id === "manMo") e.target.remove(); });
+
+if (giamChuyenDong) {
+  const mm = $("#manMo");
+  if (mm) mm.remove();
+} else {
+  addEventListener("animationend", (e) => {
+    if (e.target.id === "manMo") e.target.remove();
+  });
+}
 
 {
   const ufo = $(".ufo"), chum = ufo.querySelector(".chum"), W = innerWidth, H = innerHeight, k = W < 600 ? .6 : .95, N = 120, frames = [], viTri = [];
-  const it = mayTay || W < 700; /* máy cảm ứng / màn nhỏ: giảm số hạt nổ cho nhẹ máy */
-  setTimeout(() => ufo.classList.add("diBay"), UF.delay); /* bật anim của đĩa bay đúng lúc bắt đầu bay */
+  const it = mayTay || W < 700;
   for (let i = 0; i <= N; i++) {
-    const t = i / N, p = t + .6 * Math.sin(2 * Math.PI * t) / (2 * Math.PI);
-    const x = -210 + (W + 420) * p;
-    const y = H * (.6 - .38 * Math.sin(Math.PI * p)) + 12 * Math.sin(8 * Math.PI * p);
-    const nghieng = Math.max(-12, Math.min(12, Math.atan2(-.38 * H * Math.PI * Math.cos(Math.PI * p), W + 420) * 57.3 * .4)) + 3 * Math.cos(8 * Math.PI * p);
-    const to = k * (.8 + .5 * Math.sin(Math.PI * p));
-    frames.push({ offset: t, transform: `translate(${x - 120}px,${y - 56}px) rotate(${nghieng}deg) scale(${to})` });
+    const t = i / N, { x, y, e } = vtUFO(t, W, H);
+    const nghieng = Math.max(-12, Math.min(12, Math.atan2(-.38 * H * Math.PI * Math.cos(Math.PI * e), W + 420) * 57.3 * .4)) + 3 * Math.cos(8 * Math.PI * e);
+    const to = k * (.8 + .5 * Math.sin(Math.PI * e));
+    frames.push({ offset: t, transform: `translate3d(${x - 120}px,${y - 56}px,0) rotate(${nghieng}deg) scale(${to})` });
     viTri.push({ x, y, goc: nghieng, to });
   }
-  chum.animate([
+  const chumAnim = chum.animate([
     { opacity: 0, offset: 0 }, { opacity: 0, offset: .3 }, { opacity: 1, offset: .42 },
     { opacity: 1, offset: .6 }, { opacity: 0, offset: .72 }
   ], { duration: UF.dur, delay: UF.delay, fill: "both" });
   const bay = ufo.animate(frames, { duration: UF.dur, delay: UF.delay, easing: "linear", fill: "both" });
-  let trungRoi = false;
+
+  let ufoHien = false, attackTimer = null, trungRoi = false;
+  const syncDiBay = () => {
+    const ct = bay.currentTime || 0;
+    if (!ufoHien && ct >= UF.delay) { ufoHien = true; ufo.classList.add("diBay"); }
+  };
+  const checkAttack = () => {
+    if (document.hidden || trungRoi || !ufo.isConnected) return;
+    const ct = bay.currentTime || 0;
+    const remaining = (UF.delay + UF.dur * .5) - 1050 - ct;
+    clearTimeout(attackTimer);
+    if (remaining <= 0) {
+      const hit = vtUFO(.5, W, H);
+      if (window.alienTanCong) window.alienTanCong(hit.x, hit.y, 1050);
+    } else {
+      attackTimer = setTimeout(() => {
+        if (!document.hidden && !trungRoi && ufo.isConnected && window.alienTanCong) {
+          const hit = vtUFO(.5, W, H);
+          window.alienTanCong(hit.x, hit.y, 1050);
+        }
+      }, remaining);
+    }
+  };
+  setTimeout(syncDiBay, UF.delay);
+  checkAttack();
+
+  document.addEventListener("visibilitychange", () => {
+    root.classList.toggle("hid", document.hidden);
+    if (document.hidden) {
+      clearTimeout(attackTimer);
+      if (bay.playState === "running") bay.pause();
+      if (chumAnim.playState === "running") chumAnim.pause();
+    } else {
+      if (!trungRoi && bay.playState === "paused") {
+        bay.play();
+        if (chumAnim.playState === "paused") chumAnim.play();
+        syncDiBay();
+        checkAttack();
+      }
+      if (heroNhin && !dang && tiepTucAlien) tiepTucAlien();
+    }
+  });
+
   const mau = ["#ffffff", "#ffd75e", "#ff9a3c", "#ff5a3c", "#7ff0ff"];
   const no = (x, y) => {
-    const f = dap("no sang", `left:${x}px;top:${y}px`);
-    phat(f, [{ transform: "scale(.2)", opacity: 1 }, { transform: "scale(1.45)", opacity: .95, offset: .55 }, { transform: "scale(1.7)", opacity: 0 }], { duration: 540, easing: "ease-out" });
-    const w = dap("no song", `left:${x}px;top:${y}px`);
-    phat(w, [{ transform: "scale(.35)", opacity: .95 }, { transform: "scale(7.2)", opacity: 0 }], { duration: 720, easing: "cubic-bezier(.17,.8,.35,1)" });
-    const w2 = dap("no song2", `left:${x}px;top:${y}px`);
-    phat(w2, [{ transform: "scale(.3)", opacity: .85 }, { transform: "scale(4.8)", opacity: 0 }], { duration: 880, easing: "ease-out" });
+    const frag = document.createDocumentFragment();
+    const q = [];
+    const them = (cls, st, kf, o) => { const e = dap(cls, st, frag); q.push([e, kf, o]); };
+
+    them("no sang", `left:${x}px;top:${y}px`, [{ transform: "scale3d(.2,.2,1)", opacity: 1 }, { transform: "scale3d(1.45,1.45,1)", opacity: .95, offset: .55 }, { transform: "scale3d(1.7,1.7,1)", opacity: 0 }], { duration: 540, easing: "ease-out" });
+    them("no song", `left:${x}px;top:${y}px`, [{ transform: "scale3d(.35,.35,1)", opacity: .95 }, { transform: "scale3d(7.2,7.2,1)", opacity: 0 }], { duration: 720, easing: "cubic-bezier(.17,.8,.35,1)" });
+    them("no song2", `left:${x}px;top:${y}px`, [{ transform: "scale3d(.3,.3,1)", opacity: .85 }, { transform: "scale3d(4.8,4.8,1)", opacity: 0 }], { duration: 880, easing: "ease-out" });
+
     for (let j = 0, Mb = it ? 4 : 7; j < Mb; j++) {
       const g = rnd() * 2 * Math.PI, r0 = rnd() * 36, s = 48 + rnd() * 46, dx2 = Math.cos(g) * (26 + rnd() * 64), dy2 = Math.sin(g) * (22 + rnd() * 42) + 30;
-      const e = dap("no bong", `left:${x + Math.cos(g) * r0}px;top:${y + Math.sin(g) * r0 * .7}px;width:${s}px;height:${s}px;margin:${-s / 2}px 0 0 ${-s / 2}px`);
-      phat(e, [
-        { transform: "scale(.25)", opacity: 1 },
-        { transform: `translate(${dx2 * .55}px,${dy2 * .55}px) scale(${1.08 + rnd() * .34})`, opacity: 1, offset: .48 },
-        { transform: `translate(${dx2}px,${dy2 + 76}px) scale(${.52 + rnd() * .3})`, opacity: 0 }
+      them("no bong", `left:${x + Math.cos(g) * r0}px;top:${y + Math.sin(g) * r0 * .7}px;width:${s}px;height:${s}px;margin:${-s / 2}px 0 0 ${-s / 2}px`, [
+        { transform: "scale3d(.25,.25,1)", opacity: 1 },
+        { transform: `translate3d(${dx2 * .55}px,${dy2 * .55}px,0) scale(${1.08 + rnd() * .34})`, opacity: 1, offset: .48 },
+        { transform: `translate3d(${dx2}px,${dy2 + 76}px,0) scale(${.52 + rnd() * .3})`, opacity: 0 }
       ], { duration: 640 + rnd() * 340, easing: "cubic-bezier(.18,.68,.42,1)" });
     }
     for (let j = 0, Mt = it ? 10 : 22; j < Mt; j++) {
       const g = rnd() * 2 * Math.PI, v = 140 + rnd() * 210, s = 4 + rnd() * 7;
-      const e = dap("no teNho", `left:${x}px;top:${y}px;background:${mau[j % mau.length]};width:${s}px;height:${s}px`);
-      phat(e, [
-        { transform: "translate(0,0)", opacity: 1 },
-        { transform: `translate(${Math.cos(g) * v * .6}px,${Math.sin(g) * v * .6 + 50}px)`, opacity: 1, offset: .45 },
-        { transform: `translate(${Math.cos(g) * v}px,${Math.sin(g) * v + 175}px)`, opacity: 0 }
+      them("no teNho", `left:${x}px;top:${y}px;background:${mau[j % mau.length]};width:${s}px;height:${s}px`, [
+        { transform: "translate3d(0,0,0)", opacity: 1 },
+        { transform: `translate3d(${Math.cos(g) * v * .6}px,${Math.sin(g) * v * .6 + 50}px,0)`, opacity: 1, offset: .45 },
+        { transform: `translate3d(${Math.cos(g) * v}px,${Math.sin(g) * v + 175}px,0)`, opacity: 0 }
       ], { duration: 540 + rnd() * 330, easing: "linear" });
     }
     for (let j = 0, Mm = it ? 4 : 7; j < Mm; j++) {
       const g = rnd() * 2 * Math.PI, v = 150 + rnd() * 200, s = 10 + rnd() * 15;
-      const e = dap("no manh", `left:${x}px;top:${y}px;width:${s}px;height:${s * (.7 + rnd() * .6)}px;margin:${-s / 2}px 0 0 ${-s / 2}px`);
-      phat(e, [
-        { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
-        { transform: `translate(${Math.cos(g) * v * .6}px,${Math.sin(g) * v * .6 - 45}px) rotate(${rnd() * 240 - 120}deg)`, opacity: 1, offset: .42 },
-        { transform: `translate(${Math.cos(g) * v}px,${Math.sin(g) * v + 195}px) rotate(${rnd() * 520 - 260}deg)`, opacity: 0 }
+      them("no manh", `left:${x}px;top:${y}px;width:${s}px;height:${s * (.7 + rnd() * .6)}px;margin:${-s / 2}px 0 0 ${-s / 2}px`, [
+        { transform: "translate3d(0,0,0) rotate(0deg)", opacity: 1 },
+        { transform: `translate3d(${Math.cos(g) * v * .6}px,${Math.sin(g) * v * .6 - 45}px,0) rotate(${rnd() * 240 - 120}deg)`, opacity: 1, offset: .42 },
+        { transform: `translate3d(${Math.cos(g) * v}px,${Math.sin(g) * v + 195}px,0) rotate(${rnd() * 520 - 260}deg)`, opacity: 0 }
       ], { duration: 780 + rnd() * 400, easing: "linear" });
     }
     for (let j = 0, Mk = it ? 3 : 5; j < Mk; j++) {
       const s = 44 + rnd() * 48, ox = rnd() * 130 - 65, oy = rnd() * 56 - 32;
-      const e = dap("no khoiTo", `left:${x + ox}px;top:${y + oy}px;width:${s}px;height:${s}px;margin:${-s / 2}px 0 0 ${-s / 2}px`);
-      phat(e, [
-        { transform: "translate(0,30px) scale(.45)", opacity: 0 },
-        { transform: "translate(0,0) scale(1)", opacity: .85, offset: .28 },
-        { transform: `translate(${rnd() * 96 - 48}px,${-96 - rnd() * 90}px) scale(${1.8 + rnd() * .6})`, opacity: 0 }
+      them("no khoiTo", `left:${x + ox}px;top:${y + oy}px;width:${s}px;height:${s}px;margin:${-s / 2}px 0 0 ${-s / 2}px`, [
+        { transform: "translate3d(0,30px,0) scale(.45)", opacity: 0 },
+        { transform: "translate3d(0,0,0) scale(1)", opacity: .85, offset: .28 },
+        { transform: `translate3d(${rnd() * 96 - 48}px,${-96 - rnd() * 90}px,0) scale(${1.8 + rnd() * .6})`, opacity: 0 }
       ], { duration: 1350 + rnd() * 520, easing: "ease-out" });
     }
-    const chop = dap("luoi");
-    phat(chop, [{ opacity: 0 }, { opacity: .6, offset: .18 }, { opacity: 0 }], { duration: 420 });
+    them("luoi", "", [{ opacity: 0 }, { opacity: .6, offset: .18 }, { opacity: 0 }], { duration: 420 });
+    document.body.append(frag);
+    for (let i = 0; i < q.length; i++) phat(q[i][0], q[i][1], q[i][2]);
   };
 
   window.ufoTrung = (x, y) => {
-    if (trungRoi) return;
+    if (trungRoi || !ufo.isConnected) return;
     trungRoi = true;
-    if (!ufo.isConnected) return;
+    clearTimeout(attackTimer);
     bay.pause();
-    chum.getAnimations().forEach((a) => a.cancel());
-    /* Lấy vị trí + độ nghiêng THẬT của đĩa bay tại giây bị bắn
-       (trước đây dùng tọa độ dự đoán nên đĩa bay bị giật/nhảy chỗ khi nổ) */
+    chumAnim.cancel();
     let ax = x, ay = y, agoc = 0, ato = k * 1.3;
     const ct = bay.currentTime;
     if (ct != null) {
@@ -598,7 +723,7 @@ addEventListener("animationend", (e) => { if (e.target.id === "manMo") e.target.
       if (f) { ax = f.x; ay = f.y; agoc = f.goc; ato = f.to; }
     }
     no(ax, ay);
-    ufo.classList.add("chay");
+    ufo.classList.add("bocChay");
     rung("rung");
     const T = 2200, M = 36, duoi = [];
     for (let j = 0; j <= M; j++) {
@@ -607,44 +732,55 @@ addEventListener("animationend", (e) => { if (e.target.id === "manMo") e.target.
       const y2 = ay + (H + 360 - ay) * f;
       const r2 = agoc + 3 + 200 * f + 8 * Math.sin(9 * Math.PI * t) * (1 - t);
       const s2 = ato * (1 + .12 * t);
-      duoi.push({ offset: t, transform: `translate(${x2 - 120}px,${y2 - 56}px) rotate(${r2}deg) scale(${s2})` });
+      duoi.push({ offset: t, transform: `translate3d(${x2 - 120}px,${y2 - 56}px,0) rotate(${r2}deg) scale(${s2})` });
     }
     const roi = ufo.animate(duoi, { duration: T, easing: "linear", fill: "forwards" });
-    const trail = setInterval(() => {
-      const b = ufo.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
-      for (let j = 0; j < (it ? 2 : 3); j++) {
-        const e = dap("menh", `left:${cx + rnd() * 70 - 35}px;top:${cy + rnd() * 46 - 23}px`);
-        phat(e, [
-          { transform: "translate(0,0) scale(1)", opacity: 1 },
-          { transform: `translate(${rnd() * 50 - 25}px,${-30 - rnd() * 55}px) scale(.15)`, opacity: 0 }
-        ], { duration: 650 + rnd() * 350, easing: "ease-out" });
+
+    let lastTrail = 0, trailId = 0;
+    const trailStep = (now) => {
+      if (!ufo.isConnected) return;
+      if (now - lastTrail >= (it ? 95 : 65)) {
+        lastTrail = now;
+        const b = ufo.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+        const frag = document.createDocumentFragment();
+        const batch = [];
+        for (let j = 0; j < (it ? 2 : 3); j++) {
+          const e = dap("menh", `left:${cx + rnd() * 70 - 35}px;top:${cy + rnd() * 46 - 23}px`, frag);
+          batch.push(e);
+        }
+        document.body.append(frag);
+        batch.forEach((e) => phat(e, [
+          { transform: "translate3d(0,0,0) scale(1)", opacity: 1 },
+          { transform: `translate3d(${rnd() * 50 - 25}px,${-30 - rnd() * 55}px,0) scale(.15)`, opacity: 0 }
+        ], { duration: 650 + rnd() * 350, easing: "ease-out" }));
       }
-    }, it ? 100 : 70);
-    const dungTrail = () => clearInterval(trail);
+      trailId = requestAnimationFrame(trailStep);
+    };
+    trailId = requestAnimationFrame(trailStep);
+    const dungTrail = () => cancelAnimationFrame(trailId);
+
     roi.finished.then(() => {
       dungTrail();
       const b2 = ufo.getBoundingClientRect(), gx = b2.left + b2.width / 2, gy = Math.min(b2.top + b2.height * .8, innerHeight - 30);
-      const dat = dap("noDat");
-      phat(dat, [{ opacity: 0 }, { opacity: 1, offset: .25 }, { opacity: 0 }], { duration: 620, easing: "ease-out" });
-      const sd = dap("no songDat", `left:${gx}px;top:${gy}px`);
-      phat(sd, [{ transform: "scale(.3)", opacity: .9 }, { transform: "scale(2.3)", opacity: 0 }], { duration: 760, easing: "cubic-bezier(.2,.8,.4,1)" });
+      const frag = document.createDocumentFragment();
+      const q = [];
+      q.push([dap("noDat", "", frag), [{ opacity: 0 }, { opacity: 1, offset: .25 }, { opacity: 0 }], { duration: 620, easing: "ease-out" }]);
+      q.push([dap("no songDat", `left:${gx}px;top:${gy}px`, frag), [{ transform: "scale3d(.3,.3,1)", opacity: .9 }, { transform: "scale3d(2.3,2.3,1)", opacity: 0 }], { duration: 760, easing: "cubic-bezier(.2,.8,.4,1)" }]);
       for (let j = 0, Md = it ? 7 : 14; j < Md; j++) {
         const g = -Math.PI / 2 + (rnd() - .5) * 2.2, v = 130 + rnd() * 220, s = 4 + rnd() * 6;
-        const e = dap("no teNho", `left:${gx}px;top:${gy}px;background:${mau[j % mau.length]};width:${s}px;height:${s}px`);
-        phat(e, [
-          { transform: "translate(0,0)", opacity: 1 },
-          { transform: `translate(${Math.cos(g) * v * .5}px,${Math.sin(g) * v * .75}px)`, opacity: 1, offset: .5 },
-          { transform: `translate(${Math.cos(g) * v}px,${Math.sin(g) * v + 130}px)`, opacity: 0 }
-        ], { duration: 580 + rnd() * 320, easing: "linear" });
+        q.push([dap("no teNho", `left:${gx}px;top:${gy}px;background:${mau[j % mau.length]};width:${s}px;height:${s}px`, frag), [
+          { transform: "translate3d(0,0,0)", opacity: 1 },
+          { transform: `translate3d(${Math.cos(g) * v * .5}px,${Math.sin(g) * v * .75}px,0)`, opacity: 1, offset: .5 },
+          { transform: `translate3d(${Math.cos(g) * v}px,${Math.sin(g) * v + 130}px,0)`, opacity: 0 }
+        ], { duration: 580 + rnd() * 320, easing: "linear" }]);
       }
+      document.body.append(frag);
+      for (let i = 0; i < q.length; i++) phat(q[i][0], q[i][1], q[i][2]);
       rung("rungTo");
-      ufo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, fill: "forwards" });
-      setTimeout(() => ufo.remove(), 320);
+      ufo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, fill: "forwards" }).finished.then(() => ufo.remove(), () => ufo.remove());
     }, dungTrail);
   };
   bay.finished.then(() => { if (!trungRoi) ufo.remove(); });
-  const hitT = UF.delay + UF.dur * .5, hit = vtUFO(hitT);
-  setTimeout(() => window.alienTanCong && window.alienTanCong(hit.x, hit.y, hitT), hitT - 1050);
 }
 
 const go = $("#go"), chu = "Chủ đề về thiết kế web";
@@ -664,7 +800,7 @@ const khoiDongAlien = () => {
   const hero = $(".hero"), h1 = hero.querySelector("h1"), pet = hero.querySelector(".alien"), bub = pet.querySelector(".bubble");
   const sung = pet.querySelector(".sung"), nhoang = pet.querySelector(".nhoang");
   const loi = ["chíu chíu!", "Chíu hào mo! ⚡", "Chào lớp 12C6  👽"];
-  let tr = 0, ph = 0, nen = 0, cao = 80, rong = 0, x = 0, huong = 1, dungBan = false, hen = 3, t0 = performance.now(), dangTanCong = false;
+  let tr = 0, ph = 0, nen = 0, cao = 80, rong = 0, x = 0, huong = 1, dungBan = false, hen = 3, t0 = 0, dangTanCong = false, rafId = 0;
   const dat = () => {
     const a = hero.getBoundingClientRect(), b = h1.getBoundingClientRect(), fs = parseFloat(getComputedStyle(h1).fontSize);
     cao = Math.min(104, Math.max(66, fs * .8));
@@ -674,6 +810,11 @@ const khoiDongAlien = () => {
     ph = b.right - a.left - cao * .5;
     nen = b.top - a.top + fs * .16 - cao * .95;
     x = Math.min(Math.max(x, tr), ph);
+    pet.style.transform = `translate3d(${x - cao * .5}px,${nen}px,0)`;
+  };
+  const loaDan = (px, py, to, time) => {
+    const l = dap("loa", `left:${px}px;top:${py}px`);
+    phat(l, [{ transform: `scale3d(${to * .35},${to * .35},1)`, opacity: 1 }, { transform: `scale3d(${to},${to},1)`, opacity: 0 }], { duration: time, easing: "ease-out" });
   };
   const ban = () => {
     const sx = x + huong * cao * .5, sy = nen + cao * .505, xa = huong > 0 ? rong + 60 : -60;
@@ -681,8 +822,8 @@ const khoiDongAlien = () => {
     loaDan(a2.left + sx, a2.top + sy, 1.3, 280);
     const tia = dap("laser", "", hero);
     phat(tia, [
-      { transform: `translate(${sx}px,${sy}px) scaleX(${huong})` },
-      { transform: `translate(${xa}px,${sy}px) scaleX(${huong})` }
+      { transform: `translate3d(${sx}px,${sy}px,0) scaleX(${huong})` },
+      { transform: `translate3d(${xa}px,${sy}px,0) scaleX(${huong})` }
     ], { duration: Math.abs(xa - sx) / 1.6, easing: "linear" });
     sung.animate([{ transform: "none" }, { transform: "translateX(-4px) rotate(-8deg)" }, { transform: "none" }], { duration: 220, easing: "ease-out" });
     nhoang.animate([
@@ -693,26 +834,22 @@ const khoiDongAlien = () => {
     const g = sung.getBoundingClientRect();
     return { mx: (huong > 0 ? g.right : g.left) + huong * 6, my: g.top + g.height * .5 };
   };
-  const loaDan = (px, py, to, time) => {
-    const l = dap("loa", `left:${px}px;top:${py}px`);
-    phat(l, [{ transform: `scale(${to * .35})`, opacity: 1 }, { transform: `scale(${to})`, opacity: 0 }], { duration: time, easing: "ease-out" });
-  };
   const banUFO = (tx, ty) => {
     const { mx, my } = voSung(), dx = tx - mx, dy = ty - my, len = Math.hypot(dx, dy), goc = Math.atan2(dy, dx);
     loaDan(mx, my, 1.9, 320);
     const b = dap("beam", `width:${len + 90}px`);
     phat(b, [
-      { transform: `translate(${mx}px,${my}px) rotate(${goc}rad) scaleX(0)`, opacity: .95 },
-      { transform: `translate(${mx}px,${my}px) rotate(${goc}rad) scaleX(1)`, opacity: 1, offset: .28 },
-      { transform: `translate(${mx}px,${my}px) rotate(${goc}rad) scaleX(1)`, opacity: 1, offset: .72 },
-      { transform: `translate(${mx}px,${my}px) rotate(${goc}rad) scaleX(1)`, opacity: 0 }
+      { transform: `translate3d(${mx}px,${my - 9}px,0) rotate(${goc}rad) scaleX(0)`, opacity: .95 },
+      { transform: `translate3d(${mx}px,${my - 9}px,0) rotate(${goc}rad) scaleX(1)`, opacity: 1, offset: .28 },
+      { transform: `translate3d(${mx}px,${my - 9}px,0) rotate(${goc}rad) scaleX(1)`, opacity: 1, offset: .72 },
+      { transform: `translate3d(${mx}px,${my - 9}px,0) rotate(${goc}rad) scaleX(1)`, opacity: 0 }
     ], { duration: 560, easing: "ease-out" });
     sung.animate([{ transform: "none" }, { transform: "translateX(-5px) rotate(-9deg)" }, { transform: "none" }], { duration: 240, easing: "ease-out" });
     nhoang.animate([
       { opacity: 1, transform: "scale(.5)" }, { opacity: 1, transform: "scale(2.2)" }, { opacity: 0, transform: "scale(3)" }
     ], { duration: 360 });
   };
-  const tanCong = (tx, ty, tHit) => {
+  const tanCong = (tx, ty, dt) => {
     dangTanCong = true;
     dungBan = true;
     pet.classList.replace("di", "hi");
@@ -720,12 +857,11 @@ const khoiDongAlien = () => {
     huong = tx > a.left + x ? 1 : -1;
     pet.style.setProperty("--f", huong);
     bub.textContent = "👽";
-    const dt = Math.max(60, tHit - (performance.now() - T0));
     setTimeout(() => { bub.textContent = "Chíu Chíu!!! 🔥"; }, 620);
     setTimeout(() => {
       const { mx, my } = voSung();
       const l = dap("loa", `left:${mx}px;top:${my}px`);
-      phat(l, [{ transform: "scale(.25)", opacity: .9 }, { transform: "scale(.8)", opacity: .55 }], { duration: 320, easing: "ease-in", fill: "forwards" });
+      phat(l, [{ transform: "scale3d(.25,.25,1)", opacity: .9 }, { transform: "scale3d(.8,.8,1)", opacity: .55 }], { duration: 320, easing: "ease-in", fill: "forwards" });
     }, Math.max(30, dt - 400));
     setTimeout(() => banUFO(tx, ty), Math.max(50, dt - 220));
     setTimeout(() => window.ufoTrung(tx, ty), Math.max(80, dt));
@@ -737,13 +873,12 @@ const khoiDongAlien = () => {
       pet.classList.replace("hi", "di");
     }, Math.max(160, dt + 1900));
   };
-  /* Chỉ diễn cảnh bắn UFO khi người dùng còn đứng ở hero - nếu đang cuộn xuống thì bỏ qua để không giật */
-  window.alienTanCong = (tx, ty, tHit) => { if (!dangTanCong && heroNhin && !dang) tanCong(tx, ty, tHit); };
+  window.alienTanCong = (tx, ty, dt) => { if (!dangTanCong && heroNhin && !dang) tanCong(tx, ty, dt); };
   const chay = (now) => {
-    const dt = Math.min((now - t0) / 1000, .1);
+    rafId = 0;
+    if (!heroNhin || document.hidden || dang) { t0 = 0; return; }
+    const dt = t0 ? Math.min((now - t0) / 1000, .1) : 0;
     t0 = now;
-    /* Hero khuất màn hình / tab ẩn / đang tự cuộn: robot đứng im, không vẽ lại gì cả */
-    if (!heroNhin || document.hidden || dang) { requestAnimationFrame(chay); return; }
     if (!dungBan) {
       x += huong * 40 * dt;
       if (x >= ph || x <= tr) {
@@ -755,8 +890,8 @@ const khoiDongAlien = () => {
         dungBan = true;
         bub.textContent = loi[Math.floor(rnd() * loi.length)];
         pet.classList.replace("di", "hi");
-        setTimeout(() => { if (!dangTanCong) ban(); }, 250);
-        setTimeout(() => { if (!dangTanCong) ban(); }, 650);
+        setTimeout(() => { if (!dangTanCong && heroNhin && !document.hidden) ban(); }, 250);
+        setTimeout(() => { if (!dangTanCong && heroNhin && !document.hidden) ban(); }, 650);
         setTimeout(() => {
           if (!dangTanCong) {
             dungBan = false;
@@ -766,29 +901,40 @@ const khoiDongAlien = () => {
         }, 1800);
       }
     }
-    pet.style.transform = `translate(${x - cao * .5}px,${nen}px)`;
-    requestAnimationFrame(chay);
+    pet.style.transform = `translate3d(${x - cao * .5}px,${nen}px,0)`;
+    rafId = requestAnimationFrame(chay);
+  };
+  tiepTucAlien = () => {
+    if (!rafId && heroNhin && !document.hidden && !dang) {
+      t0 = 0;
+      rafId = requestAnimationFrame(chay);
+    }
   };
   dat();
   document.fonts.ready.then(dat);
-  addEventListener("resize", dat);
-  requestAnimationFrame(chay);
+  addEventListener("resize", dat, { passive: true });
+  tiepTucAlien();
 };
 
 {
   const kv = $("#thanhvien"), tv = kv.querySelector(".tv"), els = [...kv.querySelectorAll("[data-k]")], rows = [...kv.querySelectorAll(".row")];
-  let idx = 0, tuDong = true;
+  let idx = 0, tuDong = true, kvNhin = false, timer = 0;
   const bat = (k) => { idx = k; els.forEach((e) => e.classList.toggle("on", +e.dataset.k === k)); };
-  const dung = () => { tuDong = false; tv.classList.add("manual"); };
+  const dung = () => {
+    if (!tuDong) return;
+    tuDong = false;
+    tv.classList.add("manual");
+    clearInterval(timer);
+  };
   bat(0);
   rows.forEach((r, k) => {
     r.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { dung(); bat(k); } });
     r.addEventListener("focusin", () => { dung(); bat(k); });
     r.addEventListener("click", (e) => { dung(); if (!r.classList.contains("on")) { e.preventDefault(); bat(k); } });
   });
-  setInterval(() => {
-    const r = kv.getBoundingClientRect();
-    if (!tuDong || document.hidden || r.top > innerHeight * .8 || r.bottom < innerHeight * .2) return;
+  new IntersectionObserver((es) => { kvNhin = es[0].isIntersecting; }, { threshold: .2 }).observe(kv);
+  timer = setInterval(() => {
+    if (!tuDong || !kvNhin || document.hidden) return;
     bat((idx + 1) % rows.length);
   }, 4200);
 }
