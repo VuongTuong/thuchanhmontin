@@ -12,7 +12,6 @@
 <link rel="preload" as="image" href="nguatuong.jpg" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-
 :root{
   --bg:#070a18; --den:#0b0f24;
   --ink:#eef0ff; --dim:rgba(208,215,242,.68);
@@ -42,7 +41,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-4;background:
 .sao i{position:absolute;border-radius:50%;background:#fff;animation:lapLanh ease-in-out infinite alternate}
 .saoGan i{box-shadow:0 0 7px 1.4px rgba(255,255,255,.45)}
 @keyframes lapLanh{from{opacity:.06}to{opacity:.8}}
-.saoBang{position:absolute;top:8%;width:150px;height:1.6px;border-radius:99px;pointer-events:none;opacity:0;
+.saoBang{position:absolute;top:8%;width:150px;height:1.6px;border-radius:99px;pointer-events:none;opacity:0;will-change:transform,opacity;
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.9) 55%,transparent);
   animation:bayNgang var(--t,12s) linear infinite;animation-delay:var(--d,0s)}
 @keyframes bayNgang{
@@ -50,7 +49,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-4;background:
   3%{opacity:.85}
   11%{transform:translate3d(52vw,24vh,0) rotate(22deg);opacity:0}
   100%{transform:translate3d(52vw,24vh,0) rotate(22deg);opacity:0}}
-.roi{position:fixed;top:-8vh;z-index:-1;pointer-events:none;font-style:normal;opacity:.85;text-shadow:0 0 12px currentColor;animation:roiX linear infinite}
+.roi{position:fixed;top:-8vh;z-index:-1;pointer-events:none;font-style:normal;opacity:.85;text-shadow:0 0 12px currentColor;will-change:transform,opacity;animation:roiX linear infinite}
 .roi svg{display:block;width:1em;height:1em;overflow:visible;filter:drop-shadow(0 0 7px currentColor)}
 @keyframes roiX{to{transform:translateY(120vh) rotate(360deg);opacity:.05}}
 
@@ -63,7 +62,7 @@ html.js .rv{opacity:0;transform:perspective(1100px) translate3d(0,48px,-40px) ro
 html.js .rv.in{opacity:1;transform:none}
 
 .tienTrinh{position:fixed;top:0;left:0;right:0;z-index:90;display:block;height:3px;pointer-events:none;
-  background:var(--grad);transform:scaleX(0);transform-origin:left;box-shadow:0 0 12px rgba(143,176,255,.55)}
+  background:var(--grad);transform:scaleX(0);transform-origin:left;will-change:transform;box-shadow:0 0 12px rgba(143,176,255,.55)}
 
 header{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;width:min(1160px,94vw);
   display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;border-radius:18px;
@@ -79,10 +78,6 @@ header nav a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14p
 header nav a:hover{color:#fff;transform:translateY(-1px)}
 header nav a.act{color:#fff;background:rgba(143,176,255,.16);box-shadow:inset 0 0 0 1px rgba(143,176,255,.28)}
 
-.thePhai h3 {
-  white-space: nowrap;
-  font-size: clamp(16px, 2.2vw, 21px); /
-}
 .hero{min-height:100svh;display:flex;align-items:center;padding:120px 5vw 40px;max-width:1280px;margin:0 auto}
 .heroNoi{display:grid;grid-template-columns:1.05fr .95fr;gap:4vw;align-items:center;width:100%;will-change:transform,opacity}
 .nhanHero{display:inline-flex;align-items:center;gap:9px;margin:0;font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);
@@ -129,20 +124,20 @@ header nav a.act{color:#fff;background:rgba(143,176,255,.16);box-shadow:inset 0 
   transform:translate3d(0,calc(var(--ky)*.06px),0)}
 .sanh{perspective:1150px;position:relative}
 .vach{position:relative;width:min(80vw,400px);aspect-ratio:4/4.7;transform-style:preserve-3d;
-  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s cubic-bezier(.2,.8,.2,1);will-change:transform}
 .trongVach{position:absolute;inset:0;border-radius:26px;overflow:hidden;transform:translateZ(26px);
   box-shadow:0 40px 80px rgba(3,6,18,.6),0 12px 34px rgba(143,176,255,.18)}
 .trongVach img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
 .trongVach::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.10),transparent 30% 72%,rgba(9,12,28,.42))}
-.vienCham{position:absolute;inset:-11px;border-radius:32px;pointer-events:none;
-  background:conic-gradient(from var(--a,0turn),rgba(143,176,255,0) 0 10%,rgba(143,176,255,.95) 20%,rgba(183,156,255,.9) 33%,rgba(255,158,199,.85) 46%,rgba(255,190,143,.7) 56%,rgba(143,176,255,0) 66% 100%);
+.vienCham{position:absolute;inset:-11px;border-radius:32px;pointer-events:none;padding:2px;overflow:hidden;
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
-  padding:2px;animation:xoayVien 7s linear infinite}
-@property --a{syntax:'<angle>';initial-value:0turn;inherits:false}
-@keyframes xoayVien{to{--a:1turn}}
+  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.vienCham::before{content:"";position:absolute;inset:-50%;will-change:transform;
+  background:conic-gradient(rgba(143,176,255,0) 0 10%,rgba(143,176,255,.95) 20%,rgba(183,156,255,.9) 33%,rgba(255,158,199,.85) 46%,rgba(255,190,143,.7) 56%,rgba(143,176,255,0) 66% 100%);
+  animation:xoayVien 7s linear infinite}
+@keyframes xoayVien{to{transform:rotate(1turn)}}
 .vongQ{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;
-  border:1px solid rgba(143,176,255,.4);transform-style:preserve-3d;animation:quayVong 13s linear infinite}
+  border:1px solid rgba(143,176,255,.4);transform-style:preserve-3d;will-change:transform;animation:quayVong 13s linear infinite}
 .vq1{width:118%;height:60%;margin:-30% 0 0 -59%;transform:rotateX(76deg)}
 .vq2{width:136%;height:70%;margin:-35% 0 0 -68%;border-color:rgba(255,158,199,.32);animation-duration:19s;animation-direction:reverse}
 .vongQ::before{content:"";position:absolute;top:-4.5px;left:50%;width:9px;height:9px;border-radius:50%;background:var(--p);box-shadow:0 0 14px 3px rgba(143,176,255,.8)}
@@ -164,7 +159,7 @@ header nav a.act{color:#fff;background:rgba(143,176,255,.16);box-shadow:inset 0 
 
 .bangChay{perspective:700px;max-width:1280px;margin:10px auto 0;padding:0 5vw;overflow:hidden;
   -webkit-mask:linear-gradient(90deg,transparent,#000 10% 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10% 90%,transparent)}
-.vong{display:flex;width:max-content;animation:chay 24s linear infinite;transform:rotateX(15deg)}
+.vong{display:flex;width:max-content;will-change:transform;animation:chay 24s linear infinite;transform:rotateX(15deg)}
 .gom{display:flex;align-items:center;padding:13px 0}
 .gom i{font-style:normal;white-space:nowrap;padding:0 20px;font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:rgba(223,230,255,.8)}
 .gom i.k{color:var(--p);font-size:12px;text-shadow:0 0 10px var(--p)}
@@ -183,7 +178,7 @@ header nav a.act{color:#fff;background:rgba(143,176,255,.16);box-shadow:inset 0 
 
 .sanhThe{perspective:1300px;max-width:600px;margin:0 auto;position:relative}
 .the{position:relative;width:100%;display:grid;grid-template-columns:206px 1fr;border-radius:24px;transform-style:preserve-3d;
-  transform:rotateX(var(--rx,5deg)) rotateY(var(--ry,-7deg));transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  transform:rotateX(var(--rx,5deg)) rotateY(var(--ry,-7deg));transition:transform .35s cubic-bezier(.2,.8,.2,1);will-change:transform;
   background:linear-gradient(130deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 46%,rgba(143,176,255,.08));
   border:1px solid rgba(255,255,255,.17);
   box-shadow:0 34px 70px rgba(3,6,18,.6),0 10px 30px rgba(143,176,255,.16)}
@@ -199,10 +194,10 @@ header nav a.act{color:#fff;background:rgba(143,176,255,.16);box-shadow:inset 0 
 .choCham{font-weight:900;animation:nhayCham 1.4s steps(3) infinite}
 @keyframes nhayCham{50%{opacity:.25}}
 .theTieuDe b{color:var(--aqua);font-weight:800}
-.the h3{margin:0 0 8px;font-size:clamp(19px,2.6vw,25px);font-weight:900;letter-spacing:.04em;
+.the h3{margin:0 0 8px;font-size:clamp(16px,2.2vw,21px);white-space:nowrap;font-weight:900;letter-spacing:.04em;
   background:linear-gradient(100deg,#fff,var(--p) 60%,var(--v));-webkit-background-clip:text;background-clip:text;color:transparent}
 .theDoi{margin:0 0 14px;color:var(--dim);font-size:13.5px}
-.sao{margin:0;color:var(--vang);letter-spacing:7px;font-size:17px;text-shadow:0 0 16px rgba(255,215,94,.5)}
+.saoThe{margin:0;color:var(--vang);letter-spacing:7px;font-size:17px;text-shadow:0 0 16px rgba(255,215,94,.5)}
 .bongThe{position:absolute;left:10%;right:10%;bottom:-34px;height:30px;border-radius:50%;filter:blur(12px);
   background:radial-gradient(50% 100% at 50% 50%,rgba(183,156,255,.4),transparent 72%)}
 
@@ -220,9 +215,8 @@ header nav a.act{color:#fff;background:rgba(143,176,255,.16);box-shadow:inset 0 
 .chipTren{position:absolute;top:14px;left:14px;z-index:2;font-size:12px;font-weight:700;padding:8px 13px;border-radius:11px;letter-spacing:.06em;
   background:rgba(9,12,28,.72);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);color:#e8ecff}
 dl{display:grid;grid-template-columns:auto 1fr;gap:0;margin:0;padding:10px 8px}
-dl dt{padding:12px 14px 12px 18px;font-weight:800;font-size:13.5px;letter-spacing:.04em;color:var(--p);white-space:nowrap}
+dl dt{padding:12px 14px 12px 18px;font-weight:800;font-size:13.5px;letter-spacing:.04em;color:var(--p);white-space:nowrap;border-bottom:1px dashed rgba(255,255,255,.09)}
 dl dd{margin:0;padding:12px 18px 12px 8px;font-size:14.5px;color:rgba(228,233,255,.92);border-bottom:1px dashed rgba(255,255,255,.09)}
-dl dt{border-bottom:1px dashed rgba(255,255,255,.09)}
 dl dt:nth-last-of-type(1),dl dd:nth-last-of-type(1){border-bottom:none}
 html.js dl>*{opacity:0;transform:translateX(-16px);transition:opacity .7s ease,transform .7s ease;transition-delay:calc(var(--i,0)*55ms)}
 html.js .in dl>*{opacity:1;transform:none}
@@ -230,7 +224,7 @@ html.js .in dl>*{opacity:1;transform:none}
 .tlWrap{padding:34px 30px 26px}
 .tl{position:relative;max-width:760px;margin:0 auto}
 .day{position:absolute;left:21px;top:10px;bottom:10px;width:2px;background:rgba(255,255,255,.1);border-radius:99px}
-.day i{position:absolute;inset:0;border-radius:99px;transform:scaleY(0);transform-origin:top;
+.day i{position:absolute;inset:0;border-radius:99px;transform:scaleY(0);transform-origin:top;will-change:transform;
   background:linear-gradient(var(--p),var(--v) 55%,var(--hong));box-shadow:0 0 14px rgba(183,156,255,.65)}
 .buoc{position:relative;margin:0 0 16px;padding:15px 18px 15px 62px;border-radius:16px;background:rgba(255,255,255,.04);
   border:1px solid rgba(255,255,255,.08);transition:transform .3s,border-color .3s,background .3s}
@@ -270,7 +264,7 @@ html.js .in dl>*{opacity:1;transform:none}
   font-size:clamp(64px,15vw,180px);font-weight:900;letter-spacing:.12em;line-height:1;white-space:nowrap;
   color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07)}
 .sanhUoc{position:relative;perspective:900px;display:flex;justify-content:center;align-items:center;min-height:190px}
-.lapPhuong{position:absolute;width:118px;height:118px;transform-style:preserve-3d;animation:quayLap 15s linear infinite;opacity:.6}
+.lapPhuong{position:absolute;width:118px;height:118px;transform-style:preserve-3d;will-change:transform;animation:quayLap 15s linear infinite;opacity:.6}
 .lapPhuong i{position:absolute;inset:0;border:1px solid rgba(143,176,255,.45);background:rgba(143,176,255,.05);box-shadow:inset 0 0 22px rgba(143,176,255,.14)}
 .lf1{transform:translateZ(59px)}
 .lf2{transform:rotateY(180deg) translateZ(59px)}
@@ -363,7 +357,7 @@ footer p{margin:0;color:var(--dim);font-size:13px}
         <h1 class="ten rv" style="--i:1"><span class="d1">Trần Đức</span><span class="d2" data-text="Vương Tường">Vương Tường</span></h1>
         <p class="biet rv" style="--i:2">Biệt danh: <b>Bờ Tường</b></p>
         <p class="go rv" style="--i:2"><span id="go" data-text="Bờ Tường yêu anh 3 ♥️"></span><i class="conNhay" aria-hidden="true"></i></p>
-        <ul class="stats" role="list">
+        <ul class="stats">
           <li class="stat rv" style="--i:3"><b>12C6</b><span>🎓 Lớp 12C6</span></li>
           <li class="stat rv" style="--i:4"><b>03</b><span>👥 Nhóm 3 thành viên</span></li>
           <li class="stat rv" style="--i:5"><b>&lt;/&gt;</b><span>💻 Thích Tin học</span></li>
@@ -411,7 +405,7 @@ footer p{margin:0;color:var(--dim);font-size:13px}
           <p class="theTieuDe"><span class="choCham">...</span><b>✦ 12C6</b></p>
           <h3>TRẦN ĐỨC VƯƠNG TƯỜNG</h3>
           <p class="theDoi">Thành viên: Tường · Nguyên · Bảo</p>
-          <p class="sao">★★★★★</p>
+          <p class="saoThe">★★★★★</p>
         </div>
       </div>
       <i class="bongThe" aria-hidden="true"></i>
@@ -567,7 +561,8 @@ footer p{margin:0;color:var(--dim);font-size:13px}
   try { kt = [...new Intl.Segmenter("vi", { granularity: "grapheme" }).segment(chu)].map((s) => s.segment); }
   catch (e) { kt = Array.from(chu); }
   let i = 0, d = 1;
-  const buoc = () => { setTimeout(buoc, 120);
+  const buoc = () => {
+    setTimeout(buoc, 120);
     if (document.hidden || !heroThay) return;
     const t = kt.slice(0, i += d).join("");
     if (go.textContent !== t) go.textContent = t;
@@ -582,8 +577,15 @@ footer p{margin:0;color:var(--dim);font-size:13px}
   let tlThay = false, hen = 0, yTruoc = -1;
   if ("IntersectionObserver" in window && tl)
     new IntersectionObserver((es) => { tlThay = es[0].isIntersecting; }, { threshold: 0 }).observe(tl);
-  const cuon = () => { hen = 0;
+  const cuon = () => {
+    hen = 0;
     const y = scrollY, cao = goc.scrollHeight - innerHeight;
+    let xem = "";
+    for (let j = 0; j < khoi.length; j++) {
+      if (khoi[j].getBoundingClientRect().top <= 160) xem = khoi[j].id;
+    }
+    const tlRect = (tlThay && day) ? tl.getBoundingClientRect() : null;
+
     if (y !== yTruoc) { yTruoc = y; goc.style.setProperty("--ky", y.toFixed(1)); }
     if (heroThay && heroNoi) {
       const p = Math.min(1, y / Math.max(1, innerHeight));
@@ -592,11 +594,9 @@ footer p{margin:0;color:var(--dim);font-size:13px}
     }
     bar.style.transform = `scaleX(${cao ? y / cao : 0})`;
     top.classList.toggle("hien", y > 700);
-    let xem = "";
-    khoi.forEach((s) => { if (s.getBoundingClientRect().top <= 160) xem = s.id; });
     links.forEach((a) => a.classList.toggle("act", a.getAttribute("href") === "#" + xem));
-    if (tlThay && day) {
-      const r = tl.getBoundingClientRect(), t = Math.min(1, Math.max(0, (innerHeight * .72 - r.top) / r.height));
+    if (tlRect) {
+      const t = Math.min(1, Math.max(0, (innerHeight * .72 - tlRect.top) / tlRect.height));
       day.style.transform = `scaleY(${t.toFixed(3)})`;
     }
   };
@@ -676,7 +676,8 @@ footer p{margin:0;color:var(--dim);font-size:13px}
       let raf = 0;
       el.addEventListener("pointermove", (e) => {
         if (raf) return;
-        raf = requestAnimationFrame(() => { raf = 0;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
           const r = el.getBoundingClientRect();
           const x = (e.clientX - r.left) / r.width - .5, yy = (e.clientY - r.top) / r.height - .5;
           el.style.setProperty("--ry", (x * man * 2).toFixed(2) + "deg");
@@ -696,7 +697,8 @@ footer p{margin:0;color:var(--dim);font-size:13px}
       const dd = e.target && e.target.closest ? e.target.closest(".dem") : null;
       if (dd !== demHien) { if (demHien) demHien.style.removeProperty("--mx"), demHien.style.removeProperty("--my"); demHien = dd; }
       if (!dd || raf2) return;
-      raf2 = requestAnimationFrame(() => { raf2 = 0;
+      raf2 = requestAnimationFrame(() => {
+        raf2 = 0;
         const r = dd.getBoundingClientRect();
         dd.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
         dd.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");

@@ -28,14 +28,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .aurora span:nth-child(3){top:30%;left:35%;width:45vmax;height:45vmax;background:radial-gradient(circle,rgba(255,215,94,.18),transparent 65%);animation:troi1 26s ease-in-out infinite alternate-reverse}
 main,footer{position:relative;z-index:1}
 header,.tag,.pills b,.cuon{border-radius:999px}
-header{position:sticky;top:8px;z-index:5;display:flex;align-items:center;gap:12px;width:min(680px,92vw);margin:10px auto 0;padding:8px 18px;will-change:transform;
+header{position:sticky;top:8px;z-index:5;display:flex;align-items:center;gap:12px;width:min(680px,92vw);margin:10px auto 0;padding:8px 18px;
   background:rgba(14,18,38,.15);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   border:1.5px solid rgba(255,255,255,.55);box-shadow:0 8px 28px rgba(0,0,0,.2)}
 .chay{flex:1 1 auto;width:100%;min-width:0;overflow:hidden;white-space:nowrap;font-size:.92rem;font-weight:700;container-type:inline-size}
 .chay span{display:inline-block;will-change:transform;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);
   animation:chayQuaLai 22s ease-in-out infinite alternate}
 .veDau{flex:0 0 auto;white-space:nowrap;padding:4px 10px;border-radius:999px;font-family:inherit;font-size:.74rem;font-weight:700;color:#fff;cursor:pointer;
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);transition:background .25s,opacity .3s,transform .3s}
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);transition:background .25s}
 .veDau:hover{background:rgba(255,255,255,.26)}
 html.khoa .veDau{display:none}
 html:not(.khoa) .veDau{display:inline-flex;align-items:center}
@@ -149,11 +149,14 @@ footer{max-width:min(760px,92vw);margin:0 auto 42px;padding:18px 28px;border-rad
   background:radial-gradient(circle,#fff6c8,#ffb347 45%,rgba(255,80,20,0) 78%)}
 .alien{position:absolute;left:0;top:0;z-index:4;width:84px;height:84px;pointer-events:none;will-change:transform;contain:layout style}
 .alien svg{display:block;width:100%;height:100%;overflow:visible;transform:scaleX(var(--f,1));transition:transform .3s}
-.alien .chan1,.alien .chan2,.alien .tayLung,.alien .than{animation:aBuoc .55s ease-in-out infinite alternate paused}
+.alien .chan1,.alien .chan2,.alien .tayLung,.alien .than,.alien .bongChan,.alien .rau{animation:aBuoc .55s ease-in-out infinite alternate paused}
 .alien .chan2,.alien .tayLung{animation-direction:alternate-reverse}
 .alien .tayLung{animation-name:aTay}
 .alien .than{animation-name:aNhun;animation-duration:.275s}
-.alien.di g{animation-play-state:running}
+.alien .bongChan{transform-origin:44px 90px;animation-name:aBong;animation-duration:.275s}
+.alien .rau{transform-origin:44px 9px;animation-name:aRau;animation-duration:.275s}
+.alien .mat{transform-origin:44px 27px;animation:aChop 4.2s ease-in-out infinite paused}
+.alien.di g,.alien.di ellipse.bongChan,.alien.hi .mat{animation-play-state:running}
 .alien .nhoang{opacity:0}
 .alien .bubble{position:absolute;left:50%;bottom:100%;margin-bottom:6px;padding:5px 12px;border-radius:14px;background:#fff;color:#1c2540;font-weight:800;font-size:.95rem;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.3);transform:translateX(-50%) scale(0);transform-origin:50% 100%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .alien .bubble::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#fff}
@@ -162,6 +165,21 @@ footer{max-width:min(760px,92vw);margin:0 auto 42px;padding:18px 28px;border-rad
   background:linear-gradient(180deg,rgba(127,240,255,.1),rgba(210,250,255,.85) 28%,#fff 50%,rgba(210,250,255,.85) 72%,rgba(127,240,255,.1)),
              linear-gradient(90deg,transparent,var(--c1) 42%,#fff);
   box-shadow:0 0 14px 3px rgba(127,240,255,.8),0 0 32px 10px rgba(127,240,255,.26)}
+.ufoRoi{position:fixed;right:14px;bottom:8px;z-index:0;width:clamp(100px,12vw,154px);aspect-ratio:1.4/1;pointer-events:none;opacity:0;
+  transform:translate3d(0,18px,0);transition:opacity .55s ease,transform .55s ease;contain:layout style}
+html.daNo:not(.khoa) .ufoRoi{opacity:1;transform:none}
+html.khoa .ufoRoi *,html.dang .ufoRoi *{animation-play-state:paused!important}
+.ufoRoi svg{display:block;width:100%;height:100%;overflow:visible;transform:rotate(-28deg);transform-origin:55% 75%;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))}
+.ufoRoi .hoDat{position:absolute;left:8%;right:6%;bottom:-2px;height:28%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(14,12,20,.85),rgba(255,110,40,.35) 55%,transparent)}
+.ufoRoi .lua{opacity:1}
+.ufoRoi .lua i:nth-child(1){left:42%;top:8%;width:20%;height:38%}
+.ufoRoi .lua i:nth-child(2){left:56%;top:18%;width:15%;height:30%}
+.ufoRoi .lua i:nth-child(3){left:32%;top:22%;width:14%;height:26%}
+.ufoRoi .khoi{opacity:1}
+.ufoRoi .khoi i:nth-child(1){left:36%;top:-4%;width:26%;height:36%}
+.ufoRoi .khoi i:nth-child(2){left:50%;top:4%;width:22%;height:30%}
+.ufoRoi .khoi i:nth-child(3){left:28%;top:8%;width:18%;height:24%}
 @keyframes flow{to{background-position:300% 0}}
 @keyframes nhay{50%{transform:translateY(8px)}}
 @keyframes chayQuaLai{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(100cqw - 100%),0,0)}}
@@ -180,6 +198,9 @@ footer{max-width:min(760px,92vw);margin:0 auto 42px;padding:18px 28px;border-rad
 @keyframes aBuoc{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
 @keyframes aTay{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
 @keyframes aNhun{to{transform:translateY(-2px)}}
+@keyframes aBong{to{transform:scaleX(.82);opacity:.65}}
+@keyframes aRau{to{transform:rotate(4deg) translateY(-1px)}}
+@keyframes aChop{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 h2{margin:0 0 22px;text-align:center;font-size:1.85rem;text-shadow:0 2px 8px rgba(0,0,0,.4)}
 h2::after{content:"";display:block;width:76px;height:4px;margin:14px auto 0;border-radius:4px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -218,12 +239,6 @@ h2::after{content:"";display:block;width:76px;height:4px;margin:14px auto 0;bord
 .row.on .nm::after{opacity:1}
 .full{grid-column:1;margin-top:3px;font-size:.92rem;font-weight:600}
 .go{position:relative;grid-column:2;grid-row:1/4;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);transition:border-color .4s,color .4s}
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
-.bcard{padding:12px 16px;border-radius:18px;background:rgba(14,18,38,.34);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 24px rgba(0,0,0,.2);transition:transform .3s,border-color .3s}
-.bcard:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.38)}
-.bcard small{display:block;font-size:.74rem;color:rgba(255,255,255,.65);margin-bottom:4px}
-.bcard b{display:block;font-size:.9rem;font-weight:700;line-height:1.35}
 .go::before{content:"";position:absolute;inset:-1.5px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));opacity:0;transition:opacity .4s}
 .go svg{position:relative;width:22px;height:22px;transition:transform .4s}
 .row.on .go{border-color:transparent;color:#0b0f1f}
@@ -242,7 +257,6 @@ h2::after{content:"";display:block;width:76px;height:4px;margin:14px auto 0;bord
   .nm{font-size:clamp(2.5rem,13vw,3.8rem)}
   .row{padding:14px 12px 16px}
   .go{width:46px;height:46px}
-  .bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 }
 @media(max-width:520px){
   header{width:94vw;margin:8px auto 0;padding:7px 12px;gap:8px}
@@ -261,21 +275,11 @@ h2::after{content:"";display:block;width:76px;height:4px;margin:14px auto 0;bord
   .ph figcaption{left:12px;bottom:12px;padding:8px 13px;font-size:.85rem}
   .full{font-size:.92rem}
   .num{font-size:.72rem;padding:2px 8px}
-  .bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-  .bcard{padding:11px 13px;border-radius:16px}
-  .bcard small{font-size:.7rem}
-  .bcard b{font-size:.84rem}
+  .ufoRoi{width:84px;right:8px;bottom:6px}
   footer{padding:14px 18px;font-size:.9rem}
 }
 @media(max-height:560px) and (orientation:landscape){
   .tag{margin-bottom:34px}
-}
-@media(prefers-reduced-motion:reduce){
-  #manMo,#manMo h1,#manMo p,.thanh div{animation:none!important}
-  #manMo{display:none}
-  .tv .row.on .line{animation:none;transform:none}
-  .ph img{transition:none}
-  .aurora span,.tuyet,.cuon,.hero h1{animation:none}
 }
 .hid *,.hid *::before,.hid *::after{animation-play-state:paused!important}
 h1.off{animation-play-state:paused}
@@ -334,6 +338,28 @@ html.dang .alien g{animation-play-state:paused!important}
   <div class="chay"><span>⭐ Trường THPT Sơn Mỹ ⭐</span></div>
   <button type="button" class="veDau">↑ Đầu trang</button>
 </header>
+<div class="ufoRoi" aria-hidden="true">
+  <i class="hoDat"></i>
+  <div class="lua"><i></i><i></i><i></i></div>
+  <div class="khoi"><i></i><i></i><i></i></div>
+  <svg viewBox="0 0 240 140" width="240" height="140">
+    <defs>
+      <linearGradient id="urThan" x1="0" x2="1"><stop offset="0" stop-color="#262c40"/><stop offset=".35" stop-color="#6b768f"/><stop offset=".6" stop-color="#9aa7c0"/><stop offset="1" stop-color="#1e2336"/></linearGradient>
+      <linearGradient id="urDuoi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c445e"/><stop offset="1" stop-color="#101526"/></linearGradient>
+      <radialGradient id="urKinh" cx=".35" cy=".25" r=".95"><stop offset="0" stop-color="#9cc6d4" stop-opacity=".55"/><stop offset=".6" stop-color="#2b4b70" stop-opacity=".45"/><stop offset="1" stop-color="#10182b" stop-opacity=".75"/></radialGradient>
+    </defs>
+    <path d="M38 90C58 114 90 124 120 124C150 124 182 114 202 90C182 98 152 100 120 100C88 100 58 98 38 90Z" fill="url(#urDuoi)"/>
+    <path d="M120 7L129 -2L124 -8" stroke="#8a96ad" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <circle cx="124" cy="-8" r="2.8" fill="#55222a"/>
+    <path d="M70 60C70 22 94 6 120 6C146 6 170 22 170 60Z" fill="url(#urKinh)" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+    <path d="M106 11L116 26L108 38L122 54M142 18L134 32L144 45" stroke="#0d1324" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M8 82C8 66 56 54 120 54C184 54 232 66 232 82C232 94 184 102 120 102C56 102 8 94 8 82Z" fill="url(#urThan)"/>
+    <ellipse cx="92" cy="74" rx="22" ry="7" fill="rgba(16,12,18,.55)"/>
+    <ellipse cx="148" cy="82" rx="18" ry="6" fill="rgba(20,14,16,.5)"/>
+    <circle class="pin" cx="162" cy="96" r="3" fill="#ff5a3c"/>
+    <circle cx="78" cy="96" r="2.6" fill="#3a4258"/>
+  </svg>
+</div>
 <main>
   <div class="hero rv">
     <span class="tag">✨ Bài thực hành Tin học 12</span>
@@ -347,6 +373,7 @@ html.dang .alien g{animation-play-state:paused!important}
           <linearGradient id="alThep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4ff"/><stop offset=".5" stop-color="#8a99b8"/><stop offset="1" stop-color="#394565"/></linearGradient>
           <radialGradient id="alChop"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffd75e"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
         </defs>
+        <ellipse class="bongChan" cx="44" cy="90" rx="18" ry="3.2" fill="rgba(8,12,28,.45)"/>
         <g class="chan1" style="transform-origin:38px 64px"><path d="M38 64V83" stroke="#2a8f48" stroke-width="8" stroke-linecap="round"/><rect x="29" y="81" width="18" height="9" rx="3" fill="#2b3556"/><rect x="29" y="85.5" width="18" height="2.4" fill="#7ff0ff"/></g>
         <g class="chan2" style="transform-origin:51px 64px"><path d="M51 64V83" stroke="#3cb85a" stroke-width="8" stroke-linecap="round"/><rect x="42" y="81" width="18" height="9" rx="3" fill="#2b3556"/><rect x="42" y="85.5" width="18" height="2.4" fill="#7ff0ff"/></g>
         <g class="than">
@@ -355,12 +382,16 @@ html.dang .alien g{animation-play-state:paused!important}
           <path d="M33 45H55L51 58H37Z" fill="#101732"/>
           <circle class="pin" cx="44" cy="51" r="4.6" fill="#7ff0ff" stroke="#fff" stroke-width="1.2"/>
           <rect x="30" y="61" width="28" height="5" rx="1.5" fill="#101732"/><rect x="41" y="60.5" width="6" height="6" rx="1" fill="#ffd75e"/>
-          <path d="M32 9Q27 0 21 2M56 9Q61 0 67 2" stroke="#3cb85a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-          <circle cx="21" cy="2" r="3" fill="#ffd75e"/><circle cx="67" cy="2" r="3" fill="#ff9ccf"/>
+          <g class="rau">
+            <path d="M32 9Q27 0 21 2M56 9Q61 0 67 2" stroke="#3cb85a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <circle cx="21" cy="2" r="3" fill="#ffd75e"/><circle cx="67" cy="2" r="3" fill="#ff9ccf"/>
+          </g>
           <ellipse cx="44" cy="24" rx="22" ry="19" fill="url(#alDa)" stroke="#2a8f48" stroke-width=".8"/>
-          <ellipse cx="34" cy="27" rx="7.5" ry="5.5" transform="rotate(24 34 27)" fill="#10203a"/>
-          <ellipse cx="54" cy="27" rx="7.5" ry="5.5" transform="rotate(-24 54 27)" fill="#10203a"/>
-          <circle cx="32" cy="25.5" r="1.6" fill="#fff"/><circle cx="52" cy="25.5" r="1.6" fill="#fff"/>
+          <g class="mat">
+            <ellipse cx="34" cy="27" rx="7.5" ry="5.5" transform="rotate(24 34 27)" fill="#10203a"/>
+            <ellipse cx="54" cy="27" rx="7.5" ry="5.5" transform="rotate(-24 54 27)" fill="#10203a"/>
+            <circle cx="32" cy="25.5" r="1.6" fill="#fff"/><circle cx="52" cy="25.5" r="1.6" fill="#fff"/>
+          </g>
           <path d="M25 17L40 23M63 17L48 23" stroke="#1f6b34" stroke-width="3.2" stroke-linecap="round"/>
           <circle class="pin" cx="54" cy="27" r="9.6" fill="rgba(127,240,255,.16)" stroke="#7ff0ff" stroke-width="1.6"/>
           <path d="M63.5 25L67 19" stroke="#7ff0ff" stroke-width="1.4" stroke-linecap="round"/>
@@ -441,12 +472,9 @@ const $ = (s) => document.querySelector(s);
 const root = document.documentElement;
 const rnd = Math.random;
 const mayTay = matchMedia("(pointer:coarse)").matches;
-const giamChuyenDong = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let heroNhin = true, dang = false, luot = 0, tiepTucAlien = null;
-
 history.scrollRestoration = "manual";
 scrollTo({ top: 0, behavior: "instant" });
-
 (() => {
   const ioH1 = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("off", !e.isIntersecting)));
   document.querySelectorAll("h1").forEach((e) => ioH1.observe(e));
@@ -455,7 +483,6 @@ scrollTo({ top: 0, behavior: "instant" });
     if (heroNhin && tiepTucAlien) tiepTucAlien();
   }, { threshold: 0 }).observe($(".hero"));
 })();
-
 const viet = (el, text, ms, hold) => {
   const c = Array.from(text);
   let i = 0, d = 1, cho = 0;
@@ -471,7 +498,6 @@ const viet = (el, text, ms, hold) => {
   };
   setTimeout(f, ms);
 };
-
 const duPhong = (i) => {
   const M = [["#4fc3ff", "#8b6bff"], ["#ff7ec3", "#ffb86b"], ["#46e6a0", "#2dd4ff"]][i] || ["#4fc3ff", "#8b6bff"];
   const s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${M[0]}"/><stop offset="1" stop-color="${M[1]}"/></linearGradient></defs><rect width="640" height="560" fill="url(#g)"/><g fill="rgba(255,255,255,.92)"><circle cx="320" cy="200" r="90"/><path d="M320 318c-106 0-182 63-182 154v88h364v-88c0-91-76-154-182-154z"/></g><circle cx="560" cy="92" r="26" fill="rgba(255,255,255,.25)"/><circle cx="86" cy="140" r="16" fill="rgba(255,255,255,.2)"/><circle cx="150" cy="58" r="10" fill="rgba(255,255,255,.25)"/></svg>`;
@@ -487,7 +513,6 @@ addEventListener("load", () => {
   const giai = () => { const im = document.querySelector(".ph.on img"); if (im && im.decode) im.decode().catch(() => {}); };
   "requestIdleCallback" in window ? requestIdleCallback(giai, { timeout: 3500 }) : setTimeout(giai, 1200);
 });
-
 const UF = { delay: 1900, dur: 5000 };
 const vtUFO = (t, W = innerWidth, H = innerHeight) => {
   const p = Math.min(Math.max(t, 0), 1);
@@ -498,7 +523,6 @@ const vtUFO = (t, W = innerWidth, H = innerHeight) => {
     e
   };
 };
-
 const tao = (cls, n, css) => {
   const f = document.createDocumentFragment();
   for (let k = 0; k < n; k++) {
@@ -510,7 +534,6 @@ const tao = (cls, n, css) => {
   }
   document.body.append(f);
 };
-
 const dap = (cls, st = "", par = document.body) => {
   const e = document.createElement("i");
   e.className = cls;
@@ -520,7 +543,6 @@ const dap = (cls, st = "", par = document.body) => {
   return e;
 };
 const phat = (e, kf, o) => e.animate(kf, o).finished.then(() => e.remove(), () => e.remove());
-
 const RUNG_KF = {
   rung: [
     { transform: "translate3d(0,0,0)" },
@@ -545,11 +567,10 @@ const RUNG_KF = {
   ]
 };
 const rung = (cls) => {
-  if (mayTay || giamChuyenDong) return;
+  if (mayTay) return;
   const kf = RUNG_KF[cls], dur = cls === "rungTo" ? 800 : 500;
   document.querySelectorAll("main,header").forEach((el) => el.animate(kf, { duration: dur, easing: "linear" }));
 };
-
 const dungCuon = () => {
   if (!dang) return;
   luot++;
@@ -575,25 +596,18 @@ const luotDen = (y) => {
   };
   requestAnimationFrame(step);
 };
-
 $(".veDau").addEventListener("click", () => { if (scrollY > 2) luotDen(0); });
 $(".cuon").addEventListener("click", (e) => {
   e.preventDefault();
+  if (window.dungUFO) window.dungUFO();
   root.classList.remove("khoa");
   luotDen($("#thanhvien").getBoundingClientRect().top + scrollY - 60);
 });
 ["wheel", "touchstart", "keydown"].forEach((ev) => addEventListener(ev, dungCuon, { passive: true }));
 addEventListener("scroll", () => { if (!dang && scrollY <= 2) root.classList.add("khoa"); }, { passive: true });
-
-if (giamChuyenDong) {
-  const mm = $("#manMo");
-  if (mm) mm.remove();
-} else {
-  addEventListener("animationend", (e) => {
-    if (e.target.id === "manMo") e.target.remove();
-  });
-}
-
+addEventListener("animationend", (e) => {
+  if (e.target.id === "manMo") e.target.remove();
+});
 {
   const ufo = $(".ufo"), chum = ufo.querySelector(".chum"), W = innerWidth, H = innerHeight, k = W < 600 ? .6 : .95, N = 120, frames = [], viTri = [];
   const it = mayTay || W < 700;
@@ -609,7 +623,6 @@ if (giamChuyenDong) {
     { opacity: 1, offset: .6 }, { opacity: 0, offset: .72 }
   ], { duration: UF.dur, delay: UF.delay, fill: "both" });
   const bay = ufo.animate(frames, { duration: UF.dur, delay: UF.delay, easing: "linear", fill: "both" });
-
   let ufoHien = false, attackTimer = null, trungRoi = false;
   const syncDiBay = () => {
     const ct = bay.currentTime || 0;
@@ -634,7 +647,6 @@ if (giamChuyenDong) {
   };
   setTimeout(syncDiBay, UF.delay);
   checkAttack();
-
   document.addEventListener("visibilitychange", () => {
     root.classList.toggle("hid", document.hidden);
     if (document.hidden) {
@@ -651,17 +663,14 @@ if (giamChuyenDong) {
       if (heroNhin && !dang && tiepTucAlien) tiepTucAlien();
     }
   });
-
   const mau = ["#ffffff", "#ffd75e", "#ff9a3c", "#ff5a3c", "#7ff0ff"];
   const no = (x, y) => {
     const frag = document.createDocumentFragment();
     const q = [];
     const them = (cls, st, kf, o) => { const e = dap(cls, st, frag); q.push([e, kf, o]); };
-
     them("no sang", `left:${x}px;top:${y}px`, [{ transform: "scale3d(.2,.2,1)", opacity: 1 }, { transform: "scale3d(1.45,1.45,1)", opacity: .95, offset: .55 }, { transform: "scale3d(1.7,1.7,1)", opacity: 0 }], { duration: 540, easing: "ease-out" });
     them("no song", `left:${x}px;top:${y}px`, [{ transform: "scale3d(.35,.35,1)", opacity: .95 }, { transform: "scale3d(7.2,7.2,1)", opacity: 0 }], { duration: 720, easing: "cubic-bezier(.17,.8,.35,1)" });
     them("no song2", `left:${x}px;top:${y}px`, [{ transform: "scale3d(.3,.3,1)", opacity: .85 }, { transform: "scale3d(4.8,4.8,1)", opacity: 0 }], { duration: 880, easing: "ease-out" });
-
     for (let j = 0, Mb = it ? 4 : 7; j < Mb; j++) {
       const g = rnd() * 2 * Math.PI, r0 = rnd() * 36, s = 48 + rnd() * 46, dx2 = Math.cos(g) * (26 + rnd() * 64), dy2 = Math.sin(g) * (22 + rnd() * 42) + 30;
       them("no bong", `left:${x + Math.cos(g) * r0}px;top:${y + Math.sin(g) * r0 * .7}px;width:${s}px;height:${s}px;margin:${-s / 2}px 0 0 ${-s / 2}px`, [
@@ -698,7 +707,6 @@ if (giamChuyenDong) {
     document.body.append(frag);
     for (let i = 0; i < q.length; i++) phat(q[i][0], q[i][1], q[i][2]);
   };
-
   window.ufoTrung = (x, y) => {
     if (trungRoi || !ufo.isConnected) return;
     trungRoi = true;
@@ -715,17 +723,16 @@ if (giamChuyenDong) {
     no(ax, ay);
     ufo.classList.add("bocChay");
     rung("rung");
-    const T = 2200, M = 36, duoi = [];
+    const T = 2200, M = 36, duoi = [], dx = Math.max(W * .94 - ax, W * .34);
     for (let j = 0; j <= M; j++) {
-      const t = j / M, f = t * t;
-      const x2 = ax + W * .06 * t + 16 * Math.sin(6 * Math.PI * t) * (1 - t);
-      const y2 = ay + (H + 360 - ay) * f;
-      const r2 = agoc + 3 + 200 * f + 8 * Math.sin(9 * Math.PI * t) * (1 - t);
+      const t = j / M, f = t * t, giat = t < .1 ? -22 * Math.sin(Math.PI * t / .1) : 0;
+      const x2 = ax + dx * t + 14 * Math.sin(6 * Math.PI * t) * (1 - t);
+      const y2 = ay + giat + (H + 220 - ay) * f;
+      const r2 = agoc + 18 + 160 * f + 10 * Math.sin(9 * Math.PI * t) * (1 - t);
       const s2 = ato * (1 + .12 * t);
       duoi.push({ offset: t, transform: `translate3d(${x2 - 120}px,${y2 - 56}px,0) rotate(${r2}deg) scale(${s2})` });
     }
     const roi = ufo.animate(duoi, { duration: T, easing: "linear", fill: "forwards" });
-
     let lastTrail = 0, trailId = 0;
     const trailStep = (now) => {
       if (!ufo.isConnected) return;
@@ -748,7 +755,6 @@ if (giamChuyenDong) {
     };
     trailId = requestAnimationFrame(trailStep);
     const dungTrail = () => cancelAnimationFrame(trailId);
-
     roi.finished.then(() => {
       dungTrail();
       const b2 = ufo.getBoundingClientRect(), gx = b2.left + b2.width / 2, gy = Math.min(b2.top + b2.height * .8, innerHeight - 30);
@@ -764,17 +770,31 @@ if (giamChuyenDong) {
           { transform: `translate3d(${Math.cos(g) * v}px,${Math.sin(g) * v + 130}px,0)`, opacity: 0 }
         ], { duration: 580 + rnd() * 320, easing: "linear" }]);
       }
+      for (let j = 0, Mm = it ? 3 : 6; j < Mm; j++) {
+        const g = -Math.PI / 2 + (rnd() - .5) * 1.9, v = 120 + rnd() * 190, s = 9 + rnd() * 12;
+        q.push([dap("no manh", `left:${gx}px;top:${gy}px;width:${s}px;height:${s * .8}px;margin:${-s / 2}px 0 0 ${-s / 2}px`, frag), [
+          { transform: "translate3d(0,0,0) rotate(0deg)", opacity: 1 },
+          { transform: `translate3d(${Math.cos(g) * v * .55}px,${Math.sin(g) * v * .7}px,0) rotate(${rnd() * 240 - 120}deg)`, opacity: 1, offset: .45 },
+          { transform: `translate3d(${Math.cos(g) * v}px,${Math.sin(g) * v + 150}px,0) rotate(${rnd() * 480 - 240}deg)`, opacity: 0 }
+        ], { duration: 680 + rnd() * 340, easing: "linear" }]);
+      }
       document.body.append(frag);
       for (let i = 0; i < q.length; i++) phat(q[i][0], q[i][1], q[i][2]);
       rung("rungTo");
+      root.classList.add("daNo");
       ufo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, fill: "forwards" }).finished.then(() => ufo.remove(), () => ufo.remove());
     }, dungTrail);
   };
+  window.dungUFO = () => {
+    clearTimeout(attackTimer);
+    trungRoi = true;
+    bay.cancel();
+    chumAnim.cancel();
+    if (ufo.isConnected) ufo.remove();
+  };
   bay.finished.then(() => { if (!trungRoi) ufo.remove(); });
 }
-
 const go = $("#go"), chu = "Chủ đề về thiết kế web";
-
 const hien = () => {
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
@@ -785,10 +805,9 @@ const hien = () => {
     return `left:${rnd() * 100}%;width:${s}px;height:${s}px;animation-duration:${rnd() * 8 + 8}s;animation-delay:-${rnd() * 15}s`;
   });
 };
-
 const khoiDongAlien = () => {
   const hero = $(".hero"), h1 = hero.querySelector("h1"), pet = hero.querySelector(".alien"), bub = pet.querySelector(".bubble");
-  const sung = pet.querySelector(".sung"), nhoang = pet.querySelector(".nhoang");
+  const sung = pet.querySelector(".sung"), nhoang = pet.querySelector(".nhoang"), than = pet.querySelector(".than");
   const loi = ["chíu chíu!", "Chíu hào mo! ⚡", "Chào lớp 12C6  👽"];
   let tr = 0, ph = 0, nen = 0, cao = 80, rong = 0, x = 0, huong = 1, dungBan = false, hen = 3, t0 = 0, dangTanCong = false, rafId = 0;
   const dat = () => {
@@ -816,6 +835,7 @@ const khoiDongAlien = () => {
       { transform: `translate3d(${xa}px,${sy}px,0) scaleX(${huong})` }
     ], { duration: Math.abs(xa - sx) / 1.6, easing: "linear" });
     sung.animate([{ transform: "none" }, { transform: "translateX(-4px) rotate(-8deg)" }, { transform: "none" }], { duration: 220, easing: "ease-out" });
+    than.animate([{ transform: "none" }, { transform: "translateX(-2px) rotate(-3deg)" }, { transform: "none" }], { duration: 220, easing: "ease-out" });
     nhoang.animate([
       { opacity: 1, transform: "scale(.6)" }, { opacity: 1, transform: "scale(1.9)" }, { opacity: 0, transform: "scale(2.5)" }
     ], { duration: 260 });
@@ -835,6 +855,7 @@ const khoiDongAlien = () => {
       { transform: `translate3d(${mx}px,${my - 9}px,0) rotate(${goc}rad) scaleX(1)`, opacity: 0 }
     ], { duration: 560, easing: "ease-out" });
     sung.animate([{ transform: "none" }, { transform: "translateX(-5px) rotate(-9deg)" }, { transform: "none" }], { duration: 240, easing: "ease-out" });
+    than.animate([{ transform: "none" }, { transform: "translateX(-3px) rotate(-5deg)" }, { transform: "none" }], { duration: 240, easing: "ease-out" });
     nhoang.animate([
       { opacity: 1, transform: "scale(.5)" }, { opacity: 1, transform: "scale(2.2)" }, { opacity: 0, transform: "scale(3)" }
     ], { duration: 360 });
@@ -849,13 +870,14 @@ const khoiDongAlien = () => {
     bub.textContent = "👽";
     setTimeout(() => { bub.textContent = "Chíu Chíu!!! 🔥"; }, 620);
     setTimeout(() => {
+      if (!heroNhin || document.hidden || !window.ufoTrung) return;
       const { mx, my } = voSung();
       const l = dap("loa", `left:${mx}px;top:${my}px`);
       phat(l, [{ transform: "scale3d(.25,.25,1)", opacity: .9 }, { transform: "scale3d(.8,.8,1)", opacity: .55 }], { duration: 320, easing: "ease-in", fill: "forwards" });
     }, Math.max(30, dt - 400));
-    setTimeout(() => banUFO(tx, ty), Math.max(50, dt - 220));
-    setTimeout(() => window.ufoTrung(tx, ty), Math.max(80, dt));
-    setTimeout(() => { bub.textContent = "Bằn Chíu !! 💥"; }, Math.max(120, dt + 420));
+    setTimeout(() => { if (heroNhin && !document.hidden) banUFO(tx, ty); }, Math.max(50, dt - 220));
+    setTimeout(() => { if (heroNhin && !document.hidden && window.ufoTrung) window.ufoTrung(tx, ty); }, Math.max(80, dt));
+    setTimeout(() => { if (heroNhin) bub.textContent = "Bằn Chíu !! 💥"; }, Math.max(120, dt + 420));
     setTimeout(() => {
       dangTanCong = false;
       dungBan = false;
@@ -902,13 +924,13 @@ const khoiDongAlien = () => {
   };
   dat();
   document.fonts.ready.then(dat);
+  hero.addEventListener("transitionend", dat, { once: true });
   addEventListener("resize", dat, { passive: true });
   tiepTucAlien();
 };
-
 {
   const kv = $("#thanhvien"), tv = kv.querySelector(".tv"), els = [...kv.querySelectorAll("[data-k]")], rows = [...kv.querySelectorAll(".row")];
-  let idx = 0, tuDong = true, kvNhin = false, timer = 0;
+  let idx = 0, tuDong = true, kvNhin = false;
   const bat = (k) => { idx = k; els.forEach((e) => e.classList.toggle("on", +e.dataset.k === k)); };
   const dung = () => {
     if (!tuDong) return;
@@ -923,12 +945,11 @@ const khoiDongAlien = () => {
     r.addEventListener("click", (e) => { dung(); if (!r.classList.contains("on")) { e.preventDefault(); bat(k); } });
   });
   new IntersectionObserver((es) => { kvNhin = es[0].isIntersecting; }, { threshold: .2 }).observe(kv);
-  timer = setInterval(() => {
+  const timer = setInterval(() => {
     if (!tuDong || !kvNhin || document.hidden) return;
     bat((idx + 1) % rows.length);
   }, 4200);
 }
-
 setTimeout(() => {
   hien();
   viet(go, chu, 110, 10);
